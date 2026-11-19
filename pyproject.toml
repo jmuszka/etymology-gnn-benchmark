@@ -18,6 +18,7 @@ lstm-prepare = "lstm_baseline.prepare_etymology:main"
 lstm-train = "lstm_baseline.train_lstm:main"
 gnn-build = "gnn.build_graph:main"
 gnn-train = "gnn.train_gnn:main"
+fusion-train = "fusion.train_fusion:main"
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]
@@ -26,7 +27,7 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 # Each experiment method is its own top-level package under src/.
 # Add new method packages (e.g. "fusion") to this list.
-module-name = ["lstm_baseline", "gnn"]
+module-name = ["lstm_baseline", "gnn", "fusion"]
 
 [dependency-groups]
 dev = [
