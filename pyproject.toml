@@ -19,6 +19,7 @@ lstm-train = "lstm_baseline.train_lstm:main"
 gnn-build = "gnn.build_graph:main"
 gnn-train = "gnn.train_gnn:main"
 fusion-train = "fusion.train_fusion:main"
+early-fusion-train = "fusion.train_early_fusion:main"
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]
