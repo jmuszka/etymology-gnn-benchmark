@@ -1,7 +1,7 @@
 # etymology-gnn-benchmark
 
 Benchmarking models for computational etymology (Wu and Yarowsky 2020):
-a character-level LSTM baseline, a relational GNN, and late fusion of the two.
+a character-level LSTM baseline, a relational GNN, and late and early fusion of the two.
 
 ## Layout
 
@@ -9,7 +9,7 @@ a character-level LSTM baseline, a relational GNN, and late fusion of the two.
 src/                  one package per method
   lstm_baseline/      character LSTM baseline (see its README.md)
   gnn/                relational GNN on the word-relation graph (see its README.md)
-  fusion/             LSTM + GNN late fusion (see its README.md)
+  fusion/             LSTM + GNN fusion: late (README.md) and early (EARLY_FUSION.md)
 notebooks/            Jupyter notebooks for analysis
 results/<method>/     small committed result files (metrics, histories)
 pyproject.toml        dependencies (managed by uv); uv.lock pins versions
