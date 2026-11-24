@@ -38,6 +38,22 @@ uv run jupyter lab
 In VS Code, select the `.venv` interpreter as the notebook kernel.
 Notebooks import methods directly, e.g. `from lstm_baseline.train_lstm import CharacterLSTM`.
 
+## Verifying results
+
+`scripts/verify_results.py` audits a prepared dataset, the graph and every
+finished run made from them. It is read-only and checks split hygiene, target
+masking in the GNN, metric and provenance integrity, and whether each result
+beats the baselines it should.
+
+```bash
+uv run python scripts/verify_results.py --data prepared/english --graph prepared/graph \
+    --runs runs --csv Data/etymology.csv --out results/verification/english
+```
+
+Each check prints PASS, WARN, FAIL or INFO with the measured value. The exit
+code is 1 if any check fails. Re-run it after adding runs or changing a
+trainer.
+
 ## Managing dependencies
 
 ```bash
