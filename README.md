@@ -3,6 +3,31 @@
 Benchmarking models for computational etymology (Wu and Yarowsky 2020):
 a character-level LSTM baseline, a relational GNN, and late and early fusion of the two.
 
+## Reproduce the results (start here)
+
+`notebooks/reproduce.ipynb` runs the whole project on a 5% sample of the data
+that ships with the repository: it prepares the data, builds the graph, trains
+all four models and compares the scores with the full-data results. It needs no
+GPU and takes about 30 minutes on a laptop (about 10 with early fusion switched
+off in its first code cell).
+
+Set up the environment with uv or pip (see [Setup](#setup)), start
+`jupyter lab`, open `notebooks/reproduce.ipynb` and choose Run > Run All Cells.
+
+To run it without opening Jupyter:
+
+```bash
+# with pip, drop "uv run"
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/reproduce.ipynb --ExecutePreprocessor.timeout=-1
+```
+
+The notebook ships with its outputs, so the expected results can be read
+without running it. Everything it writes goes to `sample_work/` (git-ignored).
+
+The sample is `sample_data/etymology_sample.csv.gz` (14 MB; the full CSV is
+811 MB). It keeps the full data's share of each language, each label and each
+number of relatives; `sample_data/README.md` says how it was drawn.
+
 ## Layout
 
 ```
@@ -10,8 +35,11 @@ src/                  one package per method
   lstm_baseline/      character LSTM baseline (see its README.md)
   gnn/                relational GNN on the word-relation graph (see its README.md)
   fusion/             LSTM + GNN fusion: late (README.md) and early (EARLY_FUSION.md)
-notebooks/            Jupyter notebooks for analysis
+notebooks/            reproduce.ipynb (end-to-end run on the sample) and analysis notebooks
+sample_data/          5% sample of the dataset and its statistics
+scripts/              make_sample.py, export_full_results.py, verify_results.py
 results/<method>/     small committed result files (metrics, histories)
+results/full_data/    full-data scores the reproduction notebook compares against
 pyproject.toml        dependencies (managed by uv); uv.lock pins versions
 requirements.txt      exported from uv.lock; covers ALL methods + notebooks
 ```
@@ -21,13 +49,37 @@ Local data (`Data/`), prepared datasets (`prepared/`), and run outputs
 
 ## Setup
 
-Install [uv](https://docs.astral.sh/uv/), then from the repository root:
+The project needs Python 3.13 or newer. Every dependency is pinned, and the two
+options below install the same versions (`requirements.txt` is exported from
+`uv.lock`). Both were tested from a clean copy of the repository. Run them from
+the repository root.
+
+**Option A: uv (recommended).** Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 
 ```bash
-uv sync            # creates .venv with all deps, installs src/ packages in editable mode
+uv sync                 # creates .venv from uv.lock; downloads Python 3.13 if it is missing
+uv run jupyter lab
 ```
 
-Without uv: `python -m venv .venv && .venv/bin/pip install -r requirements.txt -e .`
+**Option B: pip.**
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -e .
+jupyter lab
+```
+
+`-e .` installs the code under `src/` so the notebook and the command-line tools
+can import it. The install is about 1 GB on macOS and Windows and larger on
+Linux, where PyTorch brings its CUDA libraries; no GPU is used.
+
+To check the environment:
+
+```bash
+python -c "import torch, torch_geometric, lstm_baseline, gnn, fusion; print(torch.__version__, torch_geometric.__version__)"
+# expected: 2.15.0 2.8.1     (with uv, prefix the command with: uv run)
+```
 
 ## Notebooks
 
