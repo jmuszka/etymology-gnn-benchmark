@@ -38,6 +38,7 @@ src/                  one package per method
 notebooks/            reproduce.ipynb (end-to-end run on the sample) and analysis notebooks
 sample_data/          5% sample of the dataset and its statistics
 scripts/              make_sample.py, export_full_results.py, verify_results.py
+external/             etymology-db-augmented: the Wiktionary parser that produced the dataset (git submodule)
 results/<method>/     small committed result files (metrics, histories)
 results/full_data/    full-data scores the reproduction notebook compares against
 pyproject.toml        dependencies (managed by uv); uv.lock pins versions
@@ -46,6 +47,24 @@ requirements.txt      exported from uv.lock; covers ALL methods + notebooks
 
 Local data (`Data/`), prepared datasets (`prepared/`), and run outputs
 (`runs/`, `*.pt`) are git-ignored.
+
+## The Wiktionary parser (submodule)
+
+The dataset was produced by
+[`jmuszka/etymology-db-augmented`](https://github.com/jmuszka/etymology-db-augmented),
+our fork of [`droher/etymology-db`](https://github.com/droher/etymology-db). It is
+included as a git submodule at `external/etymology-db-augmented`, pinned to
+commit `dc41972`, so the exact parser code travels with this repository.
+
+```bash
+git clone --recurse-submodules https://github.com/jmuszka/etymology-gnn-benchmark.git
+# or, in an existing clone:
+git submodule update --init
+```
+
+The reproduction notebook does not need the submodule: it starts from the
+sample CSV in `sample_data/`. The parser is only needed to rebuild the full
+811 MB CSV from a Wiktionary dump; its own README says how.
 
 ## Setup
 

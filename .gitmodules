@@ -1,0 +1,3 @@
+[submodule "external/etymology-db-augmented"]
+	path = external/etymology-db-augmented
+	url = https://github.com/jmuszka/etymology-db-augmented.git
