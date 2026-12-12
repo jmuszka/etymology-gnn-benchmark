@@ -1,0 +1,1516 @@
+{
+  "description": "Full-data reference for notebooks/project_demo.ipynb. Scores are on the test split, per training seed.",
+  "data": {
+    "english": {
+      "source_sha256": "42102aba2c83158ebd1243a9b1bf734d85378eadd47fd8239c3d229c95007b6a",
+      "eligible_words": 363251,
+      "languages": 1,
+      "splits": {
+        "train": {
+          "words": 290600,
+          "parent_task_examples": 298195,
+          "fine_label_counts": {
+            "affix": 68069,
+            "suffix": 77042,
+            "prefix": 74837,
+            "borrowing": 44079,
+            "inherited": 10182,
+            "compound": 23986
+          },
+          "coarse_label_counts": {
+            "compositional": 242465,
+            "borrowing_inheritance": 53956
+          }
+        },
+        "validation": {
+          "words": 36325,
+          "parent_task_examples": 37310,
+          "fine_label_counts": {
+            "prefix": 9254,
+            "suffix": 9786,
+            "affix": 8549,
+            "inherited": 1280,
+            "borrowing": 5454,
+            "compound": 2987
+          },
+          "coarse_label_counts": {
+            "compositional": 30376,
+            "borrowing_inheritance": 6695
+          }
+        },
+        "test": {
+          "words": 36326,
+          "parent_task_examples": 37259,
+          "fine_label_counts": {
+            "borrowing": 5471,
+            "suffix": 9737,
+            "prefix": 9250,
+            "compound": 3043,
+            "affix": 8530,
+            "inherited": 1228
+          },
+          "coarse_label_counts": {
+            "borrowing_inheritance": 6661,
+            "compositional": 30371
+          }
+        }
+      }
+    },
+    "multilingual": {
+      "source_sha256": "42102aba2c83158ebd1243a9b1bf734d85378eadd47fd8239c3d229c95007b6a",
+      "eligible_words": 1977464,
+      "languages": 2597,
+      "splits": {
+        "train": {
+          "words": 1581138,
+          "parent_task_examples": 1639043,
+          "fine_label_counts": {
+            "inherited": 279582,
+            "suffix": 168197,
+            "affix": 598511,
+            "borrowing": 323994,
+            "compound": 169026,
+            "prefix": 99897
+          },
+          "coarse_label_counts": {
+            "borrowing_inheritance": 598351,
+            "compositional": 1013615
+          }
+        },
+        "validation": {
+          "words": 197348,
+          "parent_task_examples": 204630,
+          "fine_label_counts": {
+            "inherited": 34683,
+            "affix": 74920,
+            "suffix": 20935,
+            "borrowing": 40609,
+            "compound": 21128,
+            "prefix": 12384
+          },
+          "coarse_label_counts": {
+            "borrowing_inheritance": 74616,
+            "compositional": 126647
+          }
+        },
+        "test": {
+          "words": 198978,
+          "parent_task_examples": 206183,
+          "fine_label_counts": {
+            "inherited": 35865,
+            "affix": 75037,
+            "borrowing": 40607,
+            "suffix": 21164,
+            "prefix": 12313,
+            "compound": 21217
+          },
+          "coarse_label_counts": {
+            "borrowing_inheritance": 75808,
+            "compositional": 126990
+          }
+        }
+      }
+    }
+  },
+  "results": {
+    "english": {
+      "fine": {
+        "42": {
+          "majority": {
+            "all": 0.2566206023234047,
+            "examples": 36326,
+            "micro_f1": 0.26464632737650334,
+            "macro_f1": 0.07046146943678584,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.6018003633760942,
+            "examples": 36326,
+            "micro_f1": 0.6700060049504225,
+            "macro_f1": 0.6244063944619547,
+            "empty_prediction_rate": 0.1627209161482134,
+            "with_relatives": 0.4295972525757103,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6386697860962567,
+            "without_relatives_examples": 29920
+          },
+          "gnn": {
+            "all": 0.06334306006716953,
+            "examples": 36326,
+            "micro_f1": 0.12482966712088768,
+            "macro_f1": 0.1695270419205214,
+            "empty_prediction_rate": 0.8961900567086934,
+            "with_relatives": 0.35919450515142054,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.0,
+            "without_relatives_examples": 29920
+          },
+          "lstm_calibrated": {
+            "all": 0.5957991521224467,
+            "examples": 36326,
+            "micro_f1": 0.6665085810830839,
+            "macro_f1": 0.6118617440930395,
+            "empty_prediction_rate": 0.1798986951494797,
+            "with_relatives": 0.4138307836403372,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6347593582887701,
+            "without_relatives_examples": 29920
+          },
+          "stack": {
+            "all": 0.6252821670428894,
+            "examples": 36326,
+            "micro_f1": 0.6921065318704437,
+            "macro_f1": 0.6615496380008052,
+            "empty_prediction_rate": 0.15605902108682487,
+            "with_relatives": 0.5179519200749297,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6482620320855615,
+            "without_relatives_examples": 29920
+          },
+          "oracle": {
+            "all": 0.6362935900688171,
+            "examples": 36326,
+            "with_relatives": 0.6251951456069946,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6386697888374329,
+            "without_relatives_examples": 29920
+          },
+          "early": {
+            "all": 0.6601332379012278,
+            "examples": 36326,
+            "micro_f1": 0.704876908031804,
+            "macro_f1": 0.6725523727436987,
+            "empty_prediction_rate": 0.0953862247426086,
+            "with_relatives": 0.5526069310021855,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6831550802139037,
+            "without_relatives_examples": 29920
+          },
+          "early_no_graph": {
+            "all": 0.6330727302758354,
+            "examples": 36326,
+            "micro_f1": 0.6830119057914613,
+            "macro_f1": 0.6269751402324589,
+            "empty_prediction_rate": 0.12164840610031383,
+            "with_relatives": 0.44161723384327195,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6740641711229947,
+            "without_relatives_examples": 29920
+          }
+        },
+        "43": {
+          "majority": {
+            "all": 0.2566206023234047,
+            "examples": 36326,
+            "micro_f1": 0.26464632737650334,
+            "macro_f1": 0.07046146943678584,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.6017453063921159,
+            "examples": 36326,
+            "micro_f1": 0.6718334161962974,
+            "macro_f1": 0.6269212603832593,
+            "empty_prediction_rate": 0.16225293178439684,
+            "with_relatives": 0.4256946612550734,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6394385026737968,
+            "without_relatives_examples": 29920
+          },
+          "gnn": {
+            "all": 0.06460937069867313,
+            "examples": 36326,
+            "micro_f1": 0.12603260472256744,
+            "macro_f1": 0.1687060138075025,
+            "empty_prediction_rate": 0.8973462533722403,
+            "with_relatives": 0.36637527318139246,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.0,
+            "without_relatives_examples": 29920
+          },
+          "lstm_calibrated": {
+            "all": 0.5967075923580907,
+            "examples": 36326,
+            "micro_f1": 0.6681793913507742,
+            "macro_f1": 0.6103185324706263,
+            "empty_prediction_rate": 0.1814127622088862,
+            "with_relatives": 0.40789884483296907,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6371323529411764,
+            "without_relatives_examples": 29920
+          },
+          "stack": {
+            "all": 0.6255849804547707,
+            "examples": 36326,
+            "micro_f1": 0.6926836406204273,
+            "macro_f1": 0.658528585943222,
+            "empty_prediction_rate": 0.15812365798601552,
+            "with_relatives": 0.5123321885732126,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6498328877005347,
+            "without_relatives_examples": 29920
+          },
+          "oracle": {
+            "all": 0.6354401707649231,
+            "examples": 36326,
+            "with_relatives": 0.616765558719635,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6394385099411011,
+            "without_relatives_examples": 29920
+          },
+          "early": {
+            "all": 0.6492044265815119,
+            "examples": 36326,
+            "micro_f1": 0.6983332141068745,
+            "macro_f1": 0.6657619694097655,
+            "empty_prediction_rate": 0.11151792104828498,
+            "with_relatives": 0.5454261629722136,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6714237967914438,
+            "without_relatives_examples": 29920
+          },
+          "early_no_graph": {
+            "all": 0.6280350162418102,
+            "examples": 36326,
+            "micro_f1": 0.6792841396913795,
+            "macro_f1": 0.6308795810018187,
+            "empty_prediction_rate": 0.13067775147277433,
+            "with_relatives": 0.43833905713393695,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6686497326203209,
+            "without_relatives_examples": 29920
+          }
+        },
+        "44": {
+          "majority": {
+            "all": 0.2566206023234047,
+            "examples": 36326,
+            "micro_f1": 0.26464632737650334,
+            "macro_f1": 0.07046146943678584,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.6049661399548533,
+            "examples": 36326,
+            "micro_f1": 0.6720131364815928,
+            "macro_f1": 0.6229836666851248,
+            "empty_prediction_rate": 0.16189506138853713,
+            "with_relatives": 0.42335310646269125,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6438502673796791,
+            "without_relatives_examples": 29920
+          },
+          "gnn": {
+            "all": 0.06582062434619831,
+            "examples": 36326,
+            "micro_f1": 0.12777534858864112,
+            "macro_f1": 0.16927116585574545,
+            "empty_prediction_rate": 0.893629906953697,
+            "with_relatives": 0.3732438339057134,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.0,
+            "without_relatives_examples": 29920
+          },
+          "lstm_calibrated": {
+            "all": 0.5973958046578208,
+            "examples": 36326,
+            "micro_f1": 0.6679106135323648,
+            "macro_f1": 0.6128826423750758,
+            "empty_prediction_rate": 0.17816440015415955,
+            "with_relatives": 0.408523259444271,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6378342245989305,
+            "without_relatives_examples": 29920
+          },
+          "stack": {
+            "all": 0.6275395033860045,
+            "examples": 36326,
+            "micro_f1": 0.6937405115029779,
+            "macro_f1": 0.661284809712385,
+            "empty_prediction_rate": 0.15382921323569895,
+            "with_relatives": 0.5118638776147362,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6523061497326204,
+            "without_relatives_examples": 29920
+          },
+          "oracle": {
+            "all": 0.6410835385322571,
+            "examples": 36326,
+            "with_relatives": 0.6281610727310181,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6438502669334412,
+            "without_relatives_examples": 29920
+          },
+          "early": {
+            "all": 0.6450200957991521,
+            "examples": 36326,
+            "micro_f1": 0.6967797584818861,
+            "macro_f1": 0.6640549840810265,
+            "empty_prediction_rate": 0.12013433904090734,
+            "with_relatives": 0.5362160474555104,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6683155080213904,
+            "without_relatives_examples": 29920
+          },
+          "early_no_graph": {
+            "all": 0.6319991190882563,
+            "examples": 36326,
+            "micro_f1": 0.6822157434402333,
+            "macro_f1": 0.629073476168915,
+            "empty_prediction_rate": 0.11738148984198646,
+            "with_relatives": 0.4423977521073993,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.6725935828877005,
+            "without_relatives_examples": 29920
+          }
+        }
+      },
+      "coarse": {
+        "42": {
+          "majority": {
+            "all": 0.81663271485988,
+            "examples": 36326,
+            "micro_f1": 0.8280214836827613,
+            "macro_f1": 0.4553578121954511,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9283983923360678,
+            "examples": 36326,
+            "micro_f1": 0.9417539089055065,
+            "macro_f1": 0.8844427299335837,
+            "empty_prediction_rate": 0.0011011396795683533,
+            "with_relatives": 0.8285981891976272,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9497660427807486,
+            "without_relatives_examples": 29920
+          },
+          "gnn": {
+            "all": 0.8407476738424269,
+            "examples": 36326,
+            "micro_f1": 0.8561206651217628,
+            "macro_f1": 0.6402572701267033,
+            "empty_prediction_rate": 5.505698397841766e-05,
+            "with_relatives": 0.794099281923197,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.850735294117647,
+            "without_relatives_examples": 29920
+          },
+          "lstm_calibrated": {
+            "all": 0.9279028794802621,
+            "examples": 36326,
+            "micro_f1": 0.9418396175160274,
+            "macro_f1": 0.8849706750407292,
+            "empty_prediction_rate": 0.0006882122997302208,
+            "with_relatives": 0.8279737745863254,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.949298128342246,
+            "without_relatives_examples": 29920
+          },
+          "stack": {
+            "all": 0.9323074381985355,
+            "examples": 36326,
+            "micro_f1": 0.9467566249390343,
+            "macro_f1": 0.898626582491016,
+            "empty_prediction_rate": 0.0005505698397841767,
+            "with_relatives": 0.8448329690914768,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9510360962566845,
+            "without_relatives_examples": 29920
+          },
+          "oracle": {
+            "all": 0.9538347125053406,
+            "examples": 36326,
+            "with_relatives": 0.901342511177063,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9650735259056091,
+            "without_relatives_examples": 29920
+          },
+          "early": {
+            "all": 0.9305180862192369,
+            "examples": 36326,
+            "micro_f1": 0.9455658818110385,
+            "macro_f1": 0.897955431820741,
+            "empty_prediction_rate": 0.0005505698397841767,
+            "with_relatives": 0.84264751795192,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.949331550802139,
+            "without_relatives_examples": 29920
+          },
+          "early_no_graph": {
+            "all": 0.9281506359081649,
+            "examples": 36326,
+            "micro_f1": 0.9417710512729941,
+            "macro_f1": 0.8861792958338128,
+            "empty_prediction_rate": 0.0002752849198920883,
+            "with_relatives": 0.8303153293787074,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9490975935828877,
+            "without_relatives_examples": 29920
+          }
+        },
+        "43": {
+          "majority": {
+            "all": 0.81663271485988,
+            "examples": 36326,
+            "micro_f1": 0.8280214836827613,
+            "macro_f1": 0.4553578121954511,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9267191543247261,
+            "examples": 36326,
+            "micro_f1": 0.9407481865848026,
+            "macro_f1": 0.8841992406272077,
+            "empty_prediction_rate": 0.0009359687276331003,
+            "with_relatives": 0.8314080549484858,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9471256684491979,
+            "without_relatives_examples": 29920
+          },
+          "gnn": {
+            "all": 0.8413257721742003,
+            "examples": 36326,
+            "micro_f1": 0.8558675892009225,
+            "macro_f1": 0.6378806452459498,
+            "empty_prediction_rate": 0.0,
+            "with_relatives": 0.797377458632532,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.850735294117647,
+            "without_relatives_examples": 29920
+          },
+          "lstm_calibrated": {
+            "all": 0.9268567967846721,
+            "examples": 36326,
+            "micro_f1": 0.9408281612863797,
+            "macro_f1": 0.8837777062032829,
+            "empty_prediction_rate": 0.000495512855805759,
+            "with_relatives": 0.829847018420231,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9476270053475936,
+            "without_relatives_examples": 29920
+          },
+          "stack": {
+            "all": 0.9301051588393988,
+            "examples": 36326,
+            "micro_f1": 0.9452195822383571,
+            "macro_f1": 0.8960978770250807,
+            "empty_prediction_rate": 0.0008809117436546826,
+            "with_relatives": 0.8424914142990946,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9488636363636364,
+            "without_relatives_examples": 29920
+          },
+          "oracle": {
+            "all": 0.9539173245429993,
+            "examples": 36326,
+            "with_relatives": 0.9014986157417297,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9651404023170471,
+            "without_relatives_examples": 29920
+          },
+          "early": {
+            "all": 0.9326928370863844,
+            "examples": 36326,
+            "micro_f1": 0.9460174469874778,
+            "macro_f1": 0.8950899941133361,
+            "empty_prediction_rate": 0.0007983262676870561,
+            "with_relatives": 0.8523259444270996,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9498997326203209,
+            "without_relatives_examples": 29920
+          },
+          "early_no_graph": {
+            "all": 0.92867367725596,
+            "examples": 36326,
+            "micro_f1": 0.9421213562546714,
+            "macro_f1": 0.8862845028778138,
+            "empty_prediction_rate": 0.0006056268237625943,
+            "with_relatives": 0.8285981891976272,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9501002673796791,
+            "without_relatives_examples": 29920
+          }
+        },
+        "44": {
+          "majority": {
+            "all": 0.81663271485988,
+            "examples": 36326,
+            "micro_f1": 0.8280214836827613,
+            "macro_f1": 0.4553578121954511,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9249848593294059,
+            "examples": 36326,
+            "micro_f1": 0.9406901412268575,
+            "macro_f1": 0.8850461474923426,
+            "empty_prediction_rate": 0.0005230413477949678,
+            "with_relatives": 0.8275054636278489,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.945855614973262,
+            "without_relatives_examples": 29920
+          },
+          "gnn": {
+            "all": 0.8413533006661895,
+            "examples": 36326,
+            "micro_f1": 0.8557741891708509,
+            "macro_f1": 0.6385317665712019,
+            "empty_prediction_rate": 2.752849198920883e-05,
+            "with_relatives": 0.7975335622853574,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.850735294117647,
+            "without_relatives_examples": 29920
+          },
+          "lstm_calibrated": {
+            "all": 0.9266916258327369,
+            "examples": 36326,
+            "micro_f1": 0.9409064986557315,
+            "macro_f1": 0.8841777438212801,
+            "empty_prediction_rate": 0.0007707977756978472,
+            "with_relatives": 0.829847018420231,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9474264705882353,
+            "without_relatives_examples": 29920
+          },
+          "stack": {
+            "all": 0.9304355007432693,
+            "examples": 36326,
+            "micro_f1": 0.9450093549174327,
+            "macro_f1": 0.8951089533710783,
+            "empty_prediction_rate": 0.0011011396795683533,
+            "with_relatives": 0.8445207617858258,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9488302139037433,
+            "without_relatives_examples": 29920
+          },
+          "oracle": {
+            "all": 0.9537246227264404,
+            "examples": 36326,
+            "with_relatives": 0.8991570472717285,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9654077291488647,
+            "without_relatives_examples": 29920
+          },
+          "early": {
+            "all": 0.9313989979628916,
+            "examples": 36326,
+            "micro_f1": 0.9451160771224271,
+            "macro_f1": 0.8950401816812903,
+            "empty_prediction_rate": 0.0007983262676870561,
+            "with_relatives": 0.8456134873556042,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.9497660427807486,
+            "without_relatives_examples": 29920
+          },
+          "early_no_graph": {
+            "all": 0.9283158068601002,
+            "examples": 36326,
+            "micro_f1": 0.942102762505939,
+            "macro_f1": 0.8862900227714261,
+            "empty_prediction_rate": 8.258547596762649e-05,
+            "with_relatives": 0.830159225725882,
+            "with_relatives_examples": 6406,
+            "without_relatives": 0.949331550802139,
+            "without_relatives_examples": 29920
+          }
+        }
+      },
+      "parent": {
+        "42": {
+          "majority": {
+            "all": 0.8166885853082476,
+            "examples": 37259,
+            "micro_f1": 0.8160993363305502,
+            "macro_f1": 0.15003074803827515,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9527362516438981,
+            "examples": 37259,
+            "micro_f1": 0.9624775535364906,
+            "macro_f1": 0.7674985962292543,
+            "empty_prediction_rate": 0.009796290829061435,
+            "with_relatives": 0.8728382502543235,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9708341562973204,
+            "without_relatives_examples": 30378
+          },
+          "gnn": {
+            "all": 0.9414906465551948,
+            "examples": 37259,
+            "micro_f1": 0.9478374906326946,
+            "macro_f1": 0.4960471958493886,
+            "empty_prediction_rate": 0.004911564991008884,
+            "with_relatives": 0.8626653102746694,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9593455790374613,
+            "without_relatives_examples": 30378
+          },
+          "lstm_calibrated": {
+            "all": 0.9525483775732038,
+            "examples": 37259,
+            "micro_f1": 0.9627324193072362,
+            "macro_f1": 0.7637213474689992,
+            "empty_prediction_rate": 0.011326122547572398,
+            "with_relatives": 0.8705130068304026,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.971130423332675,
+            "without_relatives_examples": 30378
+          },
+          "stack": {
+            "all": 0.9539708526798895,
+            "examples": 37259,
+            "micro_f1": 0.9644840258590628,
+            "macro_f1": 0.7720659438431158,
+            "empty_prediction_rate": 0.011728709841917389,
+            "with_relatives": 0.8748728382502543,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9718875502008032,
+            "without_relatives_examples": 30378
+          },
+          "oracle": {
+            "all": 0.9685713648796082,
+            "examples": 37259,
+            "with_relatives": 0.9110594391822815,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9815984964370728,
+            "without_relatives_examples": 30378
+          },
+          "early": {
+            "all": 0.9522531468906841,
+            "examples": 37259,
+            "micro_f1": 0.9631086668540002,
+            "macro_f1": 0.7595303450819251,
+            "empty_prediction_rate": 0.00955473845245444,
+            "with_relatives": 0.8678971079784915,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9713608532490619,
+            "without_relatives_examples": 30378
+          },
+          "early_no_graph": {
+            "all": 0.9537561394562387,
+            "examples": 37259,
+            "micro_f1": 0.9628747323340471,
+            "macro_f1": 0.7611820336767446,
+            "empty_prediction_rate": 0.007541801980729488,
+            "with_relatives": 0.8710943176863828,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9724800842715122,
+            "without_relatives_examples": 30378
+          }
+        },
+        "43": {
+          "majority": {
+            "all": 0.8166885853082476,
+            "examples": 37259,
+            "micro_f1": 0.8160993363305502,
+            "macro_f1": 0.15003074803827515,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9527094124909418,
+            "examples": 37259,
+            "micro_f1": 0.9627521778231165,
+            "macro_f1": 0.7536495747268163,
+            "empty_prediction_rate": 0.011648192383048392,
+            "with_relatives": 0.8713849731143729,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.971130423332675,
+            "without_relatives_examples": 30378
+          },
+          "gnn": {
+            "all": 0.9392898360127755,
+            "examples": 37259,
+            "micro_f1": 0.9477908412519461,
+            "macro_f1": 0.492980107156298,
+            "empty_prediction_rate": 0.010359913041144421,
+            "with_relatives": 0.8507484377270745,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9593455790374613,
+            "without_relatives_examples": 30378
+          },
+          "lstm_calibrated": {
+            "all": 0.9519579162081645,
+            "examples": 37259,
+            "micro_f1": 0.9627621744206332,
+            "macro_f1": 0.7535758299943108,
+            "empty_prediction_rate": 0.012319171206956709,
+            "with_relatives": 0.8700770236884173,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9705049707024821,
+            "without_relatives_examples": 30378
+          },
+          "stack": {
+            "all": 0.9536487828444135,
+            "examples": 37259,
+            "micro_f1": 0.9646613716861651,
+            "macro_f1": 0.7646728398747991,
+            "empty_prediction_rate": 0.01293647172495236,
+            "with_relatives": 0.8751634936782444,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9714266903680295,
+            "without_relatives_examples": 30378
+          },
+          "oracle": {
+            "all": 0.9654580354690552,
+            "examples": 37259,
+            "with_relatives": 0.9016131162643433,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9799196720123291,
+            "without_relatives_examples": 30378
+          },
+          "early": {
+            "all": 0.9536756219973698,
+            "examples": 37259,
+            "micro_f1": 0.9636065749892565,
+            "macro_f1": 0.764645718293858,
+            "empty_prediction_rate": 0.012453366971738372,
+            "with_relatives": 0.873855544252289,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9717558759628678,
+            "without_relatives_examples": 30378
+          },
+          "early_no_graph": {
+            "all": 0.9516090072197322,
+            "examples": 37259,
+            "micro_f1": 0.9618870399871484,
+            "macro_f1": 0.7657439822562364,
+            "empty_prediction_rate": 0.008964277087415122,
+            "with_relatives": 0.8673157971225113,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.970702482059385,
+            "without_relatives_examples": 30378
+          }
+        },
+        "44": {
+          "majority": {
+            "all": 0.8166885853082476,
+            "examples": 37259,
+            "micro_f1": 0.8160993363305502,
+            "macro_f1": 0.15003074803827515,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9527630907968545,
+            "examples": 37259,
+            "micro_f1": 0.9627850818352562,
+            "macro_f1": 0.7581270754915392,
+            "empty_prediction_rate": 0.011191926782790735,
+            "with_relatives": 0.8706583345443977,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9713608532490619,
+            "without_relatives_examples": 30378
+          },
+          "gnn": {
+            "all": 0.9410343809549371,
+            "examples": 37259,
+            "micro_f1": 0.9479499699016788,
+            "macro_f1": 0.5077195673270114,
+            "empty_prediction_rate": 0.005314152285353874,
+            "with_relatives": 0.8601947391367534,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9593455790374613,
+            "without_relatives_examples": 30378
+          },
+          "lstm_calibrated": {
+            "all": 0.9526557341850291,
+            "examples": 37259,
+            "micro_f1": 0.9630404743698099,
+            "macro_f1": 0.7585007497442274,
+            "empty_prediction_rate": 0.011594514077135725,
+            "with_relatives": 0.8719662839703531,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9709329119757719,
+            "without_relatives_examples": 30378
+          },
+          "stack": {
+            "all": 0.9544807965860598,
+            "examples": 37259,
+            "micro_f1": 0.964980023060628,
+            "macro_f1": 0.7715706941167563,
+            "empty_prediction_rate": 0.011460318312354062,
+            "with_relatives": 0.8773434093881703,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9719533873197709,
+            "without_relatives_examples": 30378
+          },
+          "oracle": {
+            "all": 0.9668267965316772,
+            "examples": 37259,
+            "with_relatives": 0.9080075621604919,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9801501035690308,
+            "without_relatives_examples": 30378
+          },
+          "early": {
+            "all": 0.9540245309858021,
+            "examples": 37259,
+            "micro_f1": 0.9630534269187927,
+            "macro_f1": 0.7682523119429261,
+            "empty_prediction_rate": 0.01054778711183875,
+            "with_relatives": 0.8769074262461851,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.9714925274869972,
+            "without_relatives_examples": 30378
+          },
+          "early_no_graph": {
+            "all": 0.9519310770552082,
+            "examples": 37259,
+            "micro_f1": 0.9626393653516295,
+            "macro_f1": 0.759096717464267,
+            "empty_prediction_rate": 0.010413591347057086,
+            "with_relatives": 0.8662985031245458,
+            "with_relatives_examples": 6881,
+            "without_relatives": 0.971327934689578,
+            "without_relatives_examples": 30378
+          }
+        }
+      }
+    },
+    "multilingual": {
+      "fine": {
+        "42": {
+          "majority": {
+            "all": 0.5079556533888169,
+            "examples": 198978,
+            "micro_f1": 0.5253207825638418,
+            "macro_f1": 0.4066287147709026,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.6516800852355537,
+            "examples": 198978,
+            "micro_f1": 0.7246578327505162,
+            "macro_f1": 0.6990673080625621,
+            "empty_prediction_rate": 0.12800410095588458,
+            "with_relatives": 0.5937420085485697,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6736715846691441,
+            "without_relatives_examples": 144232
+          },
+          "gnn": {
+            "all": 0.4601312707937561,
+            "examples": 198978,
+            "micro_f1": 0.5722680721651304,
+            "macro_f1": 0.4092331571204932,
+            "empty_prediction_rate": 0.3337353878318206,
+            "with_relatives": 0.5994227888795528,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.40726052471018914,
+            "without_relatives_examples": 144232
+          },
+          "lstm_calibrated": {
+            "all": 0.6452220848536019,
+            "examples": 198978,
+            "micro_f1": 0.721381903741518,
+            "macro_f1": 0.6942059950608052,
+            "empty_prediction_rate": 0.14559398526470263,
+            "with_relatives": 0.5875680415007489,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6671057740307282,
+            "without_relatives_examples": 144232
+          },
+          "stack": {
+            "all": 0.6726321502879715,
+            "examples": 198978,
+            "micro_f1": 0.7463504266173906,
+            "macro_f1": 0.718144712871024,
+            "empty_prediction_rate": 0.1291951874076531,
+            "with_relatives": 0.6683593321886531,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6742539796993733,
+            "without_relatives_examples": 144232
+          },
+          "oracle": {
+            "all": 0.7236629128456116,
+            "examples": 198978,
+            "with_relatives": 0.7509042024612427,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.7133229970932007,
+            "without_relatives_examples": 144232
+          },
+          "early": {
+            "all": 0.6968458824593674,
+            "examples": 198978,
+            "micro_f1": 0.7542570005285345,
+            "macro_f1": 0.7266253341763996,
+            "empty_prediction_rate": 0.09170360542371518,
+            "with_relatives": 0.6934753223979834,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.698125242664596,
+            "without_relatives_examples": 144232
+          }
+        },
+        "43": {
+          "majority": {
+            "all": 0.5079556533888169,
+            "examples": 198978,
+            "micro_f1": 0.5253207825638418,
+            "macro_f1": 0.4066287147709026,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.6501170983726844,
+            "examples": 198978,
+            "micro_f1": 0.7235030211872099,
+            "macro_f1": 0.698816495612772,
+            "empty_prediction_rate": 0.12851672044145585,
+            "with_relatives": 0.5834398860190699,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6754257030340007,
+            "without_relatives_examples": 144232
+          },
+          "gnn": {
+            "all": 0.43557579229864607,
+            "examples": 198978,
+            "micro_f1": 0.5582499658433653,
+            "macro_f1": 0.3838012275248934,
+            "empty_prediction_rate": 0.3854697504246701,
+            "with_relatives": 0.5964088700544332,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.37452853735648123,
+            "without_relatives_examples": 144232
+          },
+          "lstm_calibrated": {
+            "all": 0.6461769642875091,
+            "examples": 198978,
+            "micro_f1": 0.7215655261628059,
+            "macro_f1": 0.6955412174280182,
+            "empty_prediction_rate": 0.1417644161666114,
+            "with_relatives": 0.5843531947539546,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6696433523767263,
+            "without_relatives_examples": 144232
+          },
+          "stack": {
+            "all": 0.6743408819065424,
+            "examples": 198978,
+            "micro_f1": 0.7471903852482593,
+            "macro_f1": 0.7198789267590215,
+            "empty_prediction_rate": 0.1250741287981586,
+            "with_relatives": 0.6688707850801885,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6764171612402241,
+            "without_relatives_examples": 144232
+          },
+          "oracle": {
+            "all": 0.7196524143218994,
+            "examples": 198978,
+            "with_relatives": 0.7459723353385925,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.7096621990203857,
+            "without_relatives_examples": 144232
+          }
+        },
+        "44": {
+          "majority": {
+            "all": 0.5079556533888169,
+            "examples": 198978,
+            "micro_f1": 0.5253207825638418,
+            "macro_f1": 0.4066287147709026,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.6469609705595594,
+            "examples": 198978,
+            "micro_f1": 0.7215419441791083,
+            "macro_f1": 0.6929188887561182,
+            "empty_prediction_rate": 0.13997527364834303,
+            "with_relatives": 0.5908924852957294,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6682428309945089,
+            "without_relatives_examples": 144232
+          },
+          "gnn": {
+            "all": 0.4418528681562786,
+            "examples": 198978,
+            "micro_f1": 0.5614719032067582,
+            "macro_f1": 0.39588666659947397,
+            "empty_prediction_rate": 0.3720763099438129,
+            "with_relatives": 0.5941803967413144,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.3840340562427201,
+            "without_relatives_examples": 144232
+          },
+          "lstm_calibrated": {
+            "all": 0.6459759370382655,
+            "examples": 198978,
+            "micro_f1": 0.7214983585132932,
+            "macro_f1": 0.694197466821894,
+            "empty_prediction_rate": 0.14447325835016936,
+            "with_relatives": 0.5898878456873562,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6672652393366243,
+            "without_relatives_examples": 144232
+          },
+          "stack": {
+            "all": 0.6719084521906944,
+            "examples": 198978,
+            "micro_f1": 0.7454079697380659,
+            "macro_f1": 0.7173631407859545,
+            "empty_prediction_rate": 0.12896903175225402,
+            "with_relatives": 0.6666971102911629,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.6738865161683953,
+            "without_relatives_examples": 144232
+          },
+          "oracle": {
+            "all": 0.7165415287017822,
+            "examples": 198978,
+            "with_relatives": 0.7451868653297424,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.7056686282157898,
+            "without_relatives_examples": 144232
+          }
+        }
+      },
+      "coarse": {
+        "42": {
+          "majority": {
+            "all": 0.74776608469278,
+            "examples": 198978,
+            "micro_f1": 0.7596720560710446,
+            "macro_f1": 0.729410101177506,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.8801978108132558,
+            "examples": 198978,
+            "micro_f1": 0.8998927554454347,
+            "macro_f1": 0.891780854521329,
+            "empty_prediction_rate": 0.0005126194855712691,
+            "with_relatives": 0.8301976400102291,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.899176327028676,
+            "without_relatives_examples": 144232
+          },
+          "gnn": {
+            "all": 0.7813527123601605,
+            "examples": 198978,
+            "micro_f1": 0.8179155414356449,
+            "macro_f1": 0.7982482097519288,
+            "empty_prediction_rate": 6.533385600418136e-05,
+            "with_relatives": 0.8151280458846308,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.7685326418547895,
+            "without_relatives_examples": 144232
+          },
+          "lstm_calibrated": {
+            "all": 0.881042125260079,
+            "examples": 198978,
+            "micro_f1": 0.8998427909662803,
+            "macro_f1": 0.8916390070081175,
+            "empty_prediction_rate": 0.0006533385600418136,
+            "with_relatives": 0.8308734884740437,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9000845859448666,
+            "without_relatives_examples": 144232
+          },
+          "stack": {
+            "all": 0.891661389701374,
+            "examples": 198978,
+            "micro_f1": 0.908961199895335,
+            "macro_f1": 0.9017321979356065,
+            "empty_prediction_rate": 0.00043723426710490606,
+            "with_relatives": 0.8621817119058927,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9028509623384547,
+            "without_relatives_examples": 144232
+          },
+          "oracle": {
+            "all": 0.9317864179611206,
+            "examples": 198978,
+            "with_relatives": 0.9171446561813354,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9373440146446228,
+            "without_relatives_examples": 144232
+          },
+          "early": {
+            "all": 0.8960638864598096,
+            "examples": 198978,
+            "micro_f1": 0.9121571918738121,
+            "macro_f1": 0.9052908672527371,
+            "empty_prediction_rate": 0.00031661791755872507,
+            "with_relatives": 0.8695429803090636,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.906130401020578,
+            "without_relatives_examples": 144232
+          }
+        },
+        "43": {
+          "majority": {
+            "all": 0.74776608469278,
+            "examples": 198978,
+            "micro_f1": 0.7596720560710446,
+            "macro_f1": 0.729410101177506,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.8827508568786498,
+            "examples": 198978,
+            "micro_f1": 0.9002592818707842,
+            "macro_f1": 0.8918086928112403,
+            "empty_prediction_rate": 0.001155906683150901,
+            "with_relatives": 0.832773170642604,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9017208386488436,
+            "without_relatives_examples": 144232
+          },
+          "gnn": {
+            "all": 0.7821668727195972,
+            "examples": 198978,
+            "micro_f1": 0.8178275717802275,
+            "macro_f1": 0.7973647302927109,
+            "empty_prediction_rate": 6.533385600418136e-05,
+            "with_relatives": 0.8161326854930041,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.7692745021909146,
+            "without_relatives_examples": 144232
+          },
+          "lstm_calibrated": {
+            "all": 0.8821829548995367,
+            "examples": 198978,
+            "micro_f1": 0.9006661089022654,
+            "macro_f1": 0.89255181958527,
+            "empty_prediction_rate": 0.0005427735729578144,
+            "with_relatives": 0.8334307529317211,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9006877807976038,
+            "without_relatives_examples": 144232
+          },
+          "stack": {
+            "all": 0.8925660123229704,
+            "examples": 198978,
+            "micro_f1": 0.9096285764359432,
+            "macro_f1": 0.9025002078358975,
+            "empty_prediction_rate": 0.0005075938043401783,
+            "with_relatives": 0.8650677675081284,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9030034943701813,
+            "without_relatives_examples": 144232
+          },
+          "oracle": {
+            "all": 0.9322588443756104,
+            "examples": 198978,
+            "with_relatives": 0.9193183183670044,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.937170684337616,
+            "without_relatives_examples": 144232
+          }
+        },
+        "44": {
+          "majority": {
+            "all": 0.74776608469278,
+            "examples": 198978,
+            "micro_f1": 0.7596720560710446,
+            "macro_f1": 0.729410101177506,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.8813939229462554,
+            "examples": 198978,
+            "micro_f1": 0.8993275326228204,
+            "macro_f1": 0.8910853287395042,
+            "empty_prediction_rate": 0.001165958045613083,
+            "with_relatives": 0.83169546633544,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9002579177991015,
+            "without_relatives_examples": 144232
+          },
+          "gnn": {
+            "all": 0.7823176431565299,
+            "examples": 198978,
+            "micro_f1": 0.8180602039227896,
+            "macro_f1": 0.79839210362439,
+            "empty_prediction_rate": 2.5128406155454372e-05,
+            "with_relatives": 0.8140503415774668,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.7702728936713074,
+            "without_relatives_examples": 144232
+          },
+          "lstm_calibrated": {
+            "all": 0.8810119711726925,
+            "examples": 198978,
+            "micro_f1": 0.8994374659060896,
+            "macro_f1": 0.8912025456284287,
+            "empty_prediction_rate": 0.0006734412849661772,
+            "with_relatives": 0.8309465531728345,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9000152532031727,
+            "without_relatives_examples": 144232
+          },
+          "stack": {
+            "all": 0.8920785212435546,
+            "examples": 198978,
+            "micro_f1": 0.9089091066204156,
+            "macro_f1": 0.9017364110167239,
+            "empty_prediction_rate": 0.0004322085858738152,
+            "with_relatives": 0.8643553866949184,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.9026013644683565,
+            "without_relatives_examples": 144232
+          },
+          "oracle": {
+            "all": 0.9322035312652588,
+            "examples": 198978,
+            "with_relatives": 0.9179483652114868,
+            "with_relatives_examples": 54746,
+            "without_relatives": 0.937614381313324,
+            "without_relatives_examples": 144232
+          }
+        }
+      },
+      "parent": {
+        "42": {
+          "majority": {
+            "all": 0.8707992414505561,
+            "examples": 206183,
+            "micro_f1": 0.8727698963192112,
+            "macro_f1": 0.7446567812744634,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9349218897775278,
+            "examples": 206183,
+            "micro_f1": 0.9502801034904829,
+            "macro_f1": 0.8950898601003837,
+            "empty_prediction_rate": 0.02461405644500274,
+            "with_relatives": 0.9073727609742577,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9456340893322646,
+            "without_relatives_examples": 148457
+          },
+          "gnn": {
+            "all": 0.9215890737839686,
+            "examples": 206183,
+            "micro_f1": 0.9398290355240353,
+            "macro_f1": 0.875680246506018,
+            "empty_prediction_rate": 0.031224688747374905,
+            "with_relatives": 0.9118767972837196,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9253655940777464,
+            "without_relatives_examples": 148457
+          },
+          "lstm_calibrated": {
+            "all": 0.9345435850676341,
+            "examples": 206183,
+            "micro_f1": 0.9503331743877539,
+            "macro_f1": 0.8950304118237887,
+            "empty_prediction_rate": 0.025967223291929985,
+            "with_relatives": 0.9067837716107127,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9453377072148837,
+            "without_relatives_examples": 148457
+          },
+          "stack": {
+            "all": 0.9374536212975851,
+            "examples": 206183,
+            "micro_f1": 0.9532870279788691,
+            "macro_f1": 0.9004770087014311,
+            "empty_prediction_rate": 0.026132125344960545,
+            "with_relatives": 0.9204517894882722,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.944064611301589,
+            "without_relatives_examples": 148457
+          },
+          "oracle": {
+            "all": 0.9499765038490295,
+            "examples": 206183,
+            "with_relatives": 0.939056932926178,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9542224407196045,
+            "without_relatives_examples": 148457
+          },
+          "early": {
+            "all": 0.9377882754640295,
+            "examples": 206183,
+            "micro_f1": 0.9526157484893872,
+            "macro_f1": 0.9003875598897166,
+            "empty_prediction_rate": 0.024080549802845047,
+            "with_relatives": 0.921058102068392,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9442936338468378,
+            "without_relatives_examples": 148457
+          }
+        },
+        "43": {
+          "majority": {
+            "all": 0.8707992414505561,
+            "examples": 206183,
+            "micro_f1": 0.8727698963192112,
+            "macro_f1": 0.7446567812744634,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9349558402002105,
+            "examples": 206183,
+            "micro_f1": 0.9498150567037367,
+            "macro_f1": 0.8944060306453268,
+            "empty_prediction_rate": 0.023411241469956302,
+            "with_relatives": 0.9069396805598864,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9458496399630869,
+            "without_relatives_examples": 148457
+          },
+          "gnn": {
+            "all": 0.9246640120669503,
+            "examples": 206183,
+            "micro_f1": 0.9402273812000539,
+            "macro_f1": 0.8734436194884211,
+            "empty_prediction_rate": 0.0266898822890345,
+            "with_relatives": 0.9131240688771091,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9291512020315646,
+            "without_relatives_examples": 148457
+          },
+          "lstm_calibrated": {
+            "all": 0.9340246286066262,
+            "examples": 206183,
+            "micro_f1": 0.9498974079300369,
+            "macro_f1": 0.8936301225670181,
+            "empty_prediction_rate": 0.02612242522419404,
+            "with_relatives": 0.9058136714825209,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9449941733970105,
+            "without_relatives_examples": 148457
+          },
+          "stack": {
+            "all": 0.937739774860197,
+            "examples": 206183,
+            "micro_f1": 0.953300678516259,
+            "macro_f1": 0.9006890275413765,
+            "empty_prediction_rate": 0.02516696332869344,
+            "with_relatives": 0.9203998198385476,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9444822406488074,
+            "without_relatives_examples": 148457
+          },
+          "oracle": {
+            "all": 0.9514751434326172,
+            "examples": 206183,
+            "with_relatives": 0.9405986666679382,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9557043313980103,
+            "without_relatives_examples": 148457
+          }
+        },
+        "44": {
+          "majority": {
+            "all": 0.8707992414505561,
+            "examples": 206183,
+            "micro_f1": 0.8727698963192112,
+            "macro_f1": 0.7446567812744634,
+            "empty_prediction_rate": 0.0
+          },
+          "lstm": {
+            "all": 0.9352759441855051,
+            "examples": 206183,
+            "micro_f1": 0.9501471144807042,
+            "macro_f1": 0.8926287511649802,
+            "empty_prediction_rate": 0.023610093945669625,
+            "with_relatives": 0.9083601843190243,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9457418646476757,
+            "without_relatives_examples": 148457
+          },
+          "gnn": {
+            "all": 0.9231507932273757,
+            "examples": 206183,
+            "micro_f1": 0.940612566292664,
+            "macro_f1": 0.8760167486453426,
+            "empty_prediction_rate": 0.030953085365912805,
+            "with_relatives": 0.9149776530506184,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.926328835959234,
+            "without_relatives_examples": 148457
+          },
+          "lstm_calibrated": {
+            "all": 0.9341701304181237,
+            "examples": 206183,
+            "micro_f1": 0.9501281524525054,
+            "macro_f1": 0.8931911892731502,
+            "empty_prediction_rate": 0.02631157757914086,
+            "with_relatives": 0.9065239233620899,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9449200778676654,
+            "without_relatives_examples": 148457
+          },
+          "stack": {
+            "all": 0.9379337772755271,
+            "examples": 206183,
+            "micro_f1": 0.9535307483655415,
+            "macro_f1": 0.9003935715648003,
+            "empty_prediction_rate": 0.025904172506947713,
+            "with_relatives": 0.9219415861137096,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.9441521787453606,
+            "without_relatives_examples": 148457
+          },
+          "oracle": {
+            "all": 0.9506651759147644,
+            "examples": 206183,
+            "with_relatives": 0.9404600858688354,
+            "with_relatives_examples": 57726,
+            "without_relatives": 0.954633355140686,
+            "without_relatives_examples": 148457
+          }
+        }
+      }
+    }
+  },
+  "parent_prior": {
+    "english": 0.9422689819909283,
+    "multilingual": 0.9279911534898609
+  },
+  "multilingual_fine_seed42_by_relatives": [
+    {
+      "bin": "0",
+      "examples": 144232,
+      "lstm": 0.6736715846691441,
+      "gnn": 0.40726052471018914
+    },
+    {
+      "bin": "1",
+      "examples": 24623,
+      "lstm": 0.6175120821995695,
+      "gnn": 0.5461560329772976
+    },
+    {
+      "bin": "2",
+      "examples": 10661,
+      "lstm": 0.5965669261795329,
+      "gnn": 0.5932839320889223
+    },
+    {
+      "bin": "3",
+      "examples": 5276,
+      "lstm": 0.5905989385898408,
+      "gnn": 0.6396891584533738
+    },
+    {
+      "bin": "4",
+      "examples": 3347,
+      "lstm": 0.5811174185838064,
+      "gnn": 0.6749327756199581
+    },
+    {
+      "bin": "5",
+      "examples": 2087,
+      "lstm": 0.5491135601341639,
+      "gnn": 0.6650694777192142
+    },
+    {
+      "bin": "6-10",
+      "examples": 4639,
+      "lstm": 0.5395559387799095,
+      "gnn": 0.6811812890709205
+    },
+    {
+      "bin": "11+",
+      "examples": 4113,
+      "lstm": 0.5421833211767566,
+      "gnn": 0.6955993192317044
+    }
+  ]
+}
