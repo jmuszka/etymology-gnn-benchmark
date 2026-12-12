@@ -1,4 +1,4 @@
-"""Collect the full-data results into one small file the reproduction notebook can read.
+"""Collect the full-data results into one small file the demo notebook can read.
 
 The full prepared data and runs are too large to share. This script reads them
 and writes results/full_data/reference.json with the split sizes, label counts,
@@ -115,7 +115,7 @@ def main():
              for dataset in DATASETS}
     by_relatives = exact_match_by_relatives(args.runs / "fusion_multilingual_fine_seed42" / "base_logits.npz")
     write_json(args.out, {
-        "description": "Full-data reference for notebooks/reproduce.ipynb. Scores are on the test split, per training seed.",
+        "description": "Full-data reference for notebooks/project_demo.ipynb. Scores are on the test split, per training seed.",
         "data": data, "results": results, "parent_prior": prior,
         "multilingual_fine_seed42_by_relatives": by_relatives,
     })

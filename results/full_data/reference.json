@@ -1,5 +1,5 @@
 {
-  "description": "Full-data reference for notebooks/reproduce.ipynb. Scores are on the test split, per training seed.",
+  "description": "Full-data reference for notebooks/project_demo.ipynb. Scores are on the test split, per training seed.",
   "data": {
     "english": {
       "source_sha256": "42102aba2c83158ebd1243a9b1bf734d85378eadd47fd8239c3d229c95007b6a",

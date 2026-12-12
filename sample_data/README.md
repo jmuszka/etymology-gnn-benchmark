@@ -1,7 +1,7 @@
 # Sample data
 
 `etymology_sample.csv.gz` is a 5% sample of the project's dataset, small enough
-to ship and to train on in minutes. `notebooks/reproduce.ipynb` unpacks it and
+to ship and to train on in minutes. `notebooks/project_demo.ipynb` unpacks it and
 runs the whole pipeline on it.
 
 | | Full data | Sample |

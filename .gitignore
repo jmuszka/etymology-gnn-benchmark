@@ -44,7 +44,7 @@ coverage.xml
 /data/
 /prepared/
 /runs/
-# Written by notebooks/reproduce.ipynb
+# Written by notebooks/project_demo.ipynb
 /sample_work/
 
 # Model checkpoints and experiment trackers

@@ -3,9 +3,9 @@
 Benchmarking models for computational etymology (Wu and Yarowsky 2020):
 a character-level LSTM baseline, a relational GNN, and late and early fusion of the two.
 
-## For the TA: reproduce the results
+## For the TA: run the project demo
 
-Everything runs from one notebook, `notebooks/reproduce.ipynb`, on a 5% sample
+Everything runs from one notebook, `notebooks/project_demo.ipynb`, on a 5% sample
 of the data that ships in this repository. No GPU, no data download and no
 submodule are needed. It takes about 30 minutes on a laptop.
 
@@ -16,22 +16,23 @@ submodule are needed. It takes about 30 minutes on a laptop.
    This needs Python 3.13 or newer (uv downloads it if missing) and about 1 GB of
    disk. Without uv, use pip instead: see [Setup](#setup).
 2. **Run the notebook**, in either of two ways:
-   - interactively: `uv run jupyter lab`, open `notebooks/reproduce.ipynb`, then Run > Run All Cells; or
+   - interactively: `uv run jupyter lab`, open `notebooks/project_demo.ipynb`, then Run > Run All Cells; or
    - without a browser:
      ```bash
-     uv run jupyter nbconvert --to notebook --execute --inplace notebooks/reproduce.ipynb --ExecutePreprocessor.timeout=-1
+     uv run jupyter nbconvert --to notebook --execute --inplace notebooks/project_demo.ipynb --ExecutePreprocessor.timeout=-1
      ```
 3. **Read the results** in the notebook. It prepares the data, builds the graph,
    trains the LSTM, GNN, late-fusion and early-fusion models, and compares their
-   scores with the full-data results used in the report (`results/full_data/`).
+   scores with the project's full-data results (`results/full_data/`), the same
+   results the report presents.
 
 Notes:
 
 - **Short on time?** The notebook already contains its outputs, so you can read the
   expected results without running anything. To run faster (about 10 minutes), set
   `RUN_EARLY_FUSION = False` in the notebook's first code cell.
-- **Scores will not match the report exactly.** The notebook trains on 5% of the
-  data with one seed (the report uses the full data and averages three seeds), so
+- **Scores will not match the full-data results exactly.** The notebook trains on 5% of the
+  data with one seed (the full-data results average three seeds), so
   compare the pattern between models, not the exact numbers.
 - Everything the notebook writes goes to `sample_work/`, which is git-ignored.
   Delete that folder to start over.
@@ -41,7 +42,7 @@ Notes:
 
 ## The full dataset (optional)
 
-The reproduction above does not need it. The full dataset (`etymology.csv`, 811 MB,
+The demo above does not need it. The full dataset (`etymology.csv`, 811 MB,
 7.15 million rows) is only needed to run the methods on all of the data, to run
 `scripts/verify_results.py`, or to regenerate the sample. It is too large for git, and
 is shared as a public Google Drive folder:
@@ -76,12 +77,12 @@ src/                  one package per method
   lstm_baseline/      character LSTM baseline (see its README.md)
   gnn/                relational GNN on the word-relation graph (see its README.md)
   fusion/             LSTM + GNN fusion: late (README.md) and early (EARLY_FUSION.md)
-notebooks/            reproduce.ipynb (end-to-end run on the sample) and analysis notebooks
+notebooks/            project_demo.ipynb (end-to-end run on the sample) and analysis notebooks
 sample_data/          5% sample of the dataset and its statistics
 scripts/              make_sample.py, export_full_results.py, verify_results.py
 external/             etymology-db-augmented: the Wiktionary parser that produced the dataset (git submodule)
 results/<method>/     small committed result files (metrics, histories)
-results/full_data/    full-data scores the reproduction notebook compares against
+results/full_data/    full-data scores the demo notebook compares against
 pyproject.toml        dependencies (managed by uv); uv.lock pins versions
 requirements.txt      exported from uv.lock; covers ALL methods + notebooks
 ```
@@ -103,7 +104,7 @@ git clone --recurse-submodules https://github.com/jmuszka/etymology-gnn-benchmar
 git submodule update --init
 ```
 
-The reproduction notebook does not need the submodule: it starts from the
+The demo notebook does not need the submodule: it starts from the
 sample CSV in `sample_data/`. The parser is only needed to rebuild the full
 811 MB CSV from a Wiktionary dump; its own README says how.
 
@@ -152,7 +153,7 @@ Notebooks import methods directly, e.g. `from lstm_baseline.train_lstm import Ch
 
 ## Verifying results
 
-Optional, and not needed for the reproduction above: this check works on the full
+Optional, and not needed for the demo above: this check works on the full
 dataset and full-data runs, which are not included in the repository (the dataset is on the [Drive share](#the-full-dataset-optional)).
 
 `scripts/verify_results.py` audits a prepared dataset, the graph and every
