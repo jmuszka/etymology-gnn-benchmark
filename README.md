@@ -3,30 +3,71 @@
 Benchmarking models for computational etymology (Wu and Yarowsky 2020):
 a character-level LSTM baseline, a relational GNN, and late and early fusion of the two.
 
-## Reproduce the results (start here)
+## For the TA: reproduce the results
 
-`notebooks/reproduce.ipynb` runs the whole project on a 5% sample of the data
-that ships with the repository: it prepares the data, builds the graph, trains
-all four models and compares the scores with the full-data results. It needs no
-GPU and takes about 30 minutes on a laptop (about 10 with early fusion switched
-off in its first code cell).
+Everything runs from one notebook, `notebooks/reproduce.ipynb`, on a 5% sample
+of the data that ships in this repository. No GPU, no data download and no
+submodule are needed. It takes about 30 minutes on a laptop.
 
-Set up the environment with uv or pip (see [Setup](#setup)), start
-`jupyter lab`, open `notebooks/reproduce.ipynb` and choose Run > Run All Cells.
+1. **Install** [uv](https://docs.astral.sh/uv/getting-started/installation/), then, from the repository root:
+   ```bash
+   uv sync
+   ```
+   This needs Python 3.13 or newer (uv downloads it if missing) and about 1 GB of
+   disk. Without uv, use pip instead: see [Setup](#setup).
+2. **Run the notebook**, in either of two ways:
+   - interactively: `uv run jupyter lab`, open `notebooks/reproduce.ipynb`, then Run > Run All Cells; or
+   - without a browser:
+     ```bash
+     uv run jupyter nbconvert --to notebook --execute --inplace notebooks/reproduce.ipynb --ExecutePreprocessor.timeout=-1
+     ```
+3. **Read the results** in the notebook. It prepares the data, builds the graph,
+   trains the LSTM, GNN, late-fusion and early-fusion models, and compares their
+   scores with the full-data results used in the report (`results/full_data/`).
 
-To run it without opening Jupyter:
+Notes:
 
-```bash
-# with pip, drop "uv run"
-uv run jupyter nbconvert --to notebook --execute --inplace notebooks/reproduce.ipynb --ExecutePreprocessor.timeout=-1
-```
+- **Short on time?** The notebook already contains its outputs, so you can read the
+  expected results without running anything. To run faster (about 10 minutes), set
+  `RUN_EARLY_FUSION = False` in the notebook's first code cell.
+- **Scores will not match the report exactly.** The notebook trains on 5% of the
+  data with one seed (the report uses the full data and averages three seeds), so
+  compare the pattern between models, not the exact numbers.
+- Everything the notebook writes goes to `sample_work/`, which is git-ignored.
+  Delete that folder to start over.
+- The sample is `sample_data/etymology_sample.csv.gz` (14 MB; the full CSV is
+  811 MB). It keeps the full data's share of each language, label and number of
+  relatives; `sample_data/README.md` says how it was drawn.
 
-The notebook ships with its outputs, so the expected results can be read
-without running it. Everything it writes goes to `sample_work/` (git-ignored).
+## The full dataset (optional)
 
-The sample is `sample_data/etymology_sample.csv.gz` (14 MB; the full CSV is
-811 MB). It keeps the full data's share of each language, each label and each
-number of relatives; `sample_data/README.md` says how it was drawn.
+The reproduction above does not need it. The full dataset (`etymology.csv`, 811 MB,
+7.15 million rows) is only needed to run the methods on all of the data, to run
+`scripts/verify_results.py`, or to regenerate the sample. It is too large for git, and
+is shared as a public Google Drive folder:
+
+<https://drive.google.com/drive/folders/1auh5TYRfAdAS7lmm80fYJcId-DUL94Iw?usp=sharing>
+
+To add it to the repository:
+
+1. Download `etymology.csv` (the only file in the folder; Drive lists it as 773.5 MB,
+   which is the same 811 MB in different units).
+2. Put it at **`Data/etymology.csv`** in the repository root (create the `Data/` folder).
+   Use this exact capitalisation: the method READMEs and commands use it, and on Linux
+   `Data/` and `data/` are different folders. The folder is git-ignored, so the file
+   will not be committed.
+3. Check the download is intact. It should be 811,099,731 bytes with this SHA-256:
+   ```
+   42102aba2c83158ebd1243a9b1bf734d85378eadd47fd8239c3d229c95007b6a
+   ```
+   ```bash
+   shasum -a 256 Data/etymology.csv      # Linux: sha256sum Data/etymology.csv
+   ```
+4. Run a method on it. For example, to build the graph (about 20 seconds):
+   ```bash
+   uv run gnn-build --csv Data/etymology.csv --out prepared/graph
+   ```
+   The full commands for each method are in its README under `src/`.
 
 ## Layout
 
@@ -110,6 +151,9 @@ In VS Code, select the `.venv` interpreter as the notebook kernel.
 Notebooks import methods directly, e.g. `from lstm_baseline.train_lstm import CharacterLSTM`.
 
 ## Verifying results
+
+Optional, and not needed for the reproduction above: this check works on the full
+dataset and full-data runs, which are not included in the repository (the dataset is on the [Drive share](#the-full-dataset-optional)).
 
 `scripts/verify_results.py` audits a prepared dataset, the graph and every
 finished run made from them. It is read-only and checks split hygiene, target

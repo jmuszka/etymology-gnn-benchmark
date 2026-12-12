@@ -30,7 +30,7 @@ The result is a set of whole word families with the same share of each
 language, each label set and each relatives bucket as the full data.
 
 Usage:
-    uv run python scripts/make_sample.py --csv data/etymology.csv \
+    uv run python scripts/make_sample.py --csv Data/etymology.csv \
         --out sample_data --fraction 0.05
 """
 

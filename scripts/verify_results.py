@@ -16,7 +16,7 @@ this file checks the pipeline instead of repeating it. The one exception is the
 GNN neighbourhood sampler, which is imported because it is the thing under test.
 
     .venv/bin/python scripts/verify_results.py --data prepared/english \
-        --graph prepared/graph --runs runs --csv data/etymology.csv \
+        --graph prepared/graph --runs runs --csv Data/etymology.csv \
         --out results/verification/english
 """
 

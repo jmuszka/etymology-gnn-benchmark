@@ -68,8 +68,8 @@ entries from very small groups were taken beyond their quota.
 
 ## Rebuilding it
 
-With the full CSV at `data/etymology.csv`:
+With the full CSV at `Data/etymology.csv`:
 
 ```bash
-uv run python scripts/make_sample.py --csv data/etymology.csv --out sample_data --fraction 0.05
+uv run python scripts/make_sample.py --csv Data/etymology.csv --out sample_data --fraction 0.05
 ```
