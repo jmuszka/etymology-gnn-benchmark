@@ -15,6 +15,7 @@ run is needed.
 ## 1. Code layout
 
 - `src/fusion/train_early_fusion.py` (CLI: `uv run early-fusion-train`)
+- Committed results: `results/early_fusion/runs/*/{metrics.json,history.csv}`
 
 ## 2. Train
 
