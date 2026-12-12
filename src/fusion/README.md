@@ -11,6 +11,7 @@ two runs must share the task and the prepared data.
 ## 1. Code layout
 
 - `src/fusion/train_fusion.py` (CLI: `uv run fusion-train`)
+- Committed results: `results/fusion/runs/*/metrics.json`
 
 ## 2. Fuse one pair of runs (under a minute for English)
 

@@ -1,0 +1,2266 @@
+{
+  "status": "complete",
+  "config": {
+    "model": "early fusion: RGCN over character-LSTM node features",
+    "task": "parent",
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "num_bases": 8,
+    "relation_types": 54,
+    "node_features": [
+      "language",
+      "is_target",
+      "log1p(citations from other entries)",
+      "spelling"
+    ],
+    "uses_spelling": true,
+    "spelling_nodes": "all",
+    "spelling_encoder": {
+      "embedding_dim": 128,
+      "hidden_dim": 128,
+      "num_layers": 1,
+      "bidirectional": false
+    },
+    "mechanism_input": "token",
+    "multilingual": false,
+    "vocabulary_size": 220,
+    "sequence_truncation": null,
+    "output_inputs": [
+      "target after graph layers",
+      "target spelling"
+    ],
+    "fanout": [
+      25,
+      10
+    ],
+    "target_masking": "Every edge owned by the target's own entry is hidden, in training and evaluation.",
+    "hide_heldout_entries": true,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "BCEWithLogitsLoss",
+    "batch_size": 64,
+    "max_epochs": 50,
+    "patience": 5,
+    "seed": 42,
+    "threshold": 0.5,
+    "threads": 1,
+    "device": "cpu",
+    "target_names": [
+      "English",
+      "Middle English",
+      "French",
+      "Latin",
+      "German",
+      "<OTHER>"
+    ],
+    "graph_nodes": 3686601,
+    "graph_edges": 5971851,
+    "sample_counts": {
+      "train": 298195,
+      "validation": 37310,
+      "test": 37259
+    },
+    "samples_with_relatives": {
+      "train": 52383,
+      "validation": 6634,
+      "test": 6400
+    },
+    "source_sha256": "42102aba2c83158ebd1243a9b1bf734d85378eadd47fd8239c3d229c95007b6a",
+    "prepared_manifest_sha256": "3a4c28ecd0e092e9019199d333581efb4069054c7076ce85eb6593e5fd3dd0c9",
+    "graph_summary_sha256": "4905d9b90eb5079816752a1daad56af138f51b92fadd0abb5c92b3fdbc89e4bd",
+    "split_seed": 42,
+    "torch_version": "2.15.0",
+    "python_version": "3.13.18",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "accuracy_definition": "Exact equality of predicted and gold label sets at the recorded threshold.",
+    "comparability": "Method reimplementation on a different, incompletely verified data source."
+  },
+  "best_epoch": 4,
+  "epochs_run": 9,
+  "best_validation_bce": 0.03095385220188361,
+  "training_and_validation_seconds": 1753.31558124999,
+  "parameter_count": 1609190,
+  "early_fusion_validation": {
+    "examples": 37310,
+    "exact_match_accuracy": 0.9557491289198606,
+    "label_accuracy": 0.988260519967837,
+    "micro_f1": 0.9649216476681172,
+    "macro_f1": 0.7511463187810868,
+    "empty_prediction_rate": 0.007424283034039132,
+    "per_label": {
+      "English": {
+        "precision": 0.9977426636568849,
+        "recall": 0.9997705294214063,
+        "f1": 0.9987555671993712,
+        "support": 30505
+      },
+      "Middle English": {
+        "precision": 0.8287073750991277,
+        "recall": 0.9895833333333334,
+        "f1": 0.9020284851100561,
+        "support": 1056
+      },
+      "French": {
+        "precision": 0.7546296296296297,
+        "recall": 0.5085803432137286,
+        "f1": 0.6076421248835042,
+        "support": 641
+      },
+      "Latin": {
+        "precision": 0.6843971631205674,
+        "recall": 0.3362369337979094,
+        "f1": 0.45093457943925236,
+        "support": 574
+      },
+      "German": {
+        "precision": 0.8137254901960784,
+        "recall": 0.5886524822695035,
+        "f1": 0.6831275720164609,
+        "support": 423
+      },
+      "<OTHER>": {
+        "precision": 0.8480424684804246,
+        "recall": 0.8813793103448276,
+        "f1": 0.8643895840378762,
+        "support": 4350
+      }
+    },
+    "bce_loss": 0.03095385220188361,
+    "slices": {
+      "affix": {
+        "examples": 8549,
+        "exact_match_accuracy": 0.989823371154521,
+        "label_accuracy": 0.9978360042110188,
+        "micro_f1": 0.9935310915554519,
+        "macro_f1": 0.16642261660711846,
+        "empty_prediction_rate": 0.00023394549070066676,
+        "per_label": {
+          "English": {
+            "precision": 0.9973089973089974,
+            "recall": 0.9997654234107436,
+            "f1": 0.9985356996427107,
+            "support": 8526
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 38
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 38
+          }
+        }
+      },
+      "borrowing": {
+        "examples": 5454,
+        "exact_match_accuracy": 0.7902456912357902,
+        "label_accuracy": 0.9417858452511918,
+        "micro_f1": 0.8233657858136301,
+        "macro_f1": 0.4450342948448638,
+        "empty_prediction_rate": 0.04968830216354969,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "French": {
+            "precision": 0.7546296296296297,
+            "recall": 0.5117739403453689,
+            "f1": 0.6099158091674463,
+            "support": 637
+          },
+          "Latin": {
+            "precision": 0.6843971631205674,
+            "recall": 0.3676190476190476,
+            "f1": 0.47831474597273854,
+            "support": 525
+          },
+          "German": {
+            "precision": 0.8137254901960784,
+            "recall": 0.590047393364929,
+            "f1": 0.6840659340659341,
+            "support": 422
+          },
+          "<OTHER>": {
+            "precision": 0.862984723854289,
+            "recall": 0.9357798165137615,
+            "f1": 0.8979092798630639,
+            "support": 3924
+          }
+        }
+      },
+      "borrowing_inherited": {
+        "examples": 6734,
+        "exact_match_accuracy": 0.7753192753192754,
+        "label_accuracy": 0.9400554400554401,
+        "micro_f1": 0.8232632807939287,
+        "macro_f1": 0.5911633169168139,
+        "empty_prediction_rate": 0.04039204039204039,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Middle English": {
+            "precision": 0.8287073750991277,
+            "recall": 0.9924026590693258,
+            "f1": 0.9031979256698358,
+            "support": 1053
+          },
+          "French": {
+            "precision": 0.7546296296296297,
+            "recall": 0.5117739403453689,
+            "f1": 0.6099158091674463,
+            "support": 637
+          },
+          "Latin": {
+            "precision": 0.6843971631205674,
+            "recall": 0.3676190476190476,
+            "f1": 0.47831474597273854,
+            "support": 525
+          },
+          "German": {
+            "precision": 0.8137254901960784,
+            "recall": 0.590047393364929,
+            "f1": 0.6840659340659341,
+            "support": 422
+          },
+          "<OTHER>": {
+            "precision": 0.8485923298603414,
+            "recall": 0.8956481048198409,
+            "f1": 0.8714854866249289,
+            "support": 4274
+          }
+        }
+      },
+      "borrowing_inherited_with_relatives": {
+        "examples": 2248,
+        "exact_match_accuracy": 0.6508007117437722,
+        "label_accuracy": 0.9137010676156584,
+        "micro_f1": 0.7557700377675199,
+        "macro_f1": 0.5330808371887803,
+        "empty_prediction_rate": 0.06583629893238434,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8280898876404494,
+            "recall": 0.9932614555256065,
+            "f1": 0.9031862745098039,
+            "support": 742
+          },
+          "French": {
+            "precision": 0.7022900763358778,
+            "recall": 0.38333333333333336,
+            "f1": 0.49595687331536387,
+            "support": 240
+          },
+          "Latin": {
+            "precision": 0.6893939393939394,
+            "recall": 0.3654618473895582,
+            "f1": 0.4776902887139108,
+            "support": 249
+          },
+          "German": {
+            "precision": 0.7692307692307693,
+            "recall": 0.45454545454545453,
+            "f1": 0.5714285714285714,
+            "support": 88
+          },
+          "<OTHER>": {
+            "precision": 0.7181895815542272,
+            "recall": 0.7852474323062558,
+            "f1": 0.7502230151650312,
+            "support": 1071
+          }
+        }
+      },
+      "borrowing_inherited_without_relatives": {
+        "examples": 4486,
+        "exact_match_accuracy": 0.8377173428444048,
+        "label_accuracy": 0.953262000297221,
+        "micro_f1": 0.85925262922354,
+        "macro_f1": 0.6127512231506395,
+        "empty_prediction_rate": 0.027641551493535442,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Middle English": {
+            "precision": 0.8301886792452831,
+            "recall": 0.9903536977491961,
+            "f1": 0.9032258064516129,
+            "support": 311
+          },
+          "French": {
+            "precision": 0.7774086378737541,
+            "recall": 0.5894206549118388,
+            "f1": 0.670487106017192,
+            "support": 397
+          },
+          "Latin": {
+            "precision": 0.68,
+            "recall": 0.3695652173913043,
+            "f1": 0.4788732394366197,
+            "support": 276
+          },
+          "German": {
+            "precision": 0.8228346456692913,
+            "recall": 0.625748502994012,
+            "f1": 0.7108843537414966,
+            "support": 334
+          },
+          "<OTHER>": {
+            "precision": 0.894311377245509,
+            "recall": 0.9325632219793943,
+            "f1": 0.9130368332569158,
+            "support": 3203
+          }
+        }
+      },
+      "compositional": {
+        "examples": 30576,
+        "exact_match_accuracy": 0.9954866562009419,
+        "label_accuracy": 0.9988771149485435,
+        "micro_f1": 0.9966347567549907,
+        "macro_f1": 0.18971780082123246,
+        "empty_prediction_rate": 0.00016352694924123495,
+        "per_label": {
+          "English": {
+            "precision": 0.9977426636568849,
+            "recall": 0.9998033044846577,
+            "f1": 0.9987719212064646,
+            "support": 30504
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 49
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.6,
+            "recall": 0.07894736842105263,
+            "f1": 0.13953488372093023,
+            "support": 76
+          }
+        }
+      },
+      "compositional_with_relatives": {
+        "examples": 4386,
+        "exact_match_accuracy": 0.9829001367989056,
+        "label_accuracy": 0.995858033135735,
+        "micro_f1": 0.9876206700738217,
+        "macro_f1": 0.19429064605077417,
+        "empty_prediction_rate": 0.0011399908800729594,
+        "per_label": {
+          "English": {
+            "precision": 0.9924605894448252,
+            "recall": 0.9986206896551724,
+            "f1": 0.9955311103471983,
+            "support": 4350
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.5714285714285714,
+            "recall": 0.1,
+            "f1": 0.1702127659574468,
+            "support": 40
+          }
+        }
+      },
+      "compositional_without_relatives": {
+        "examples": 26190,
+        "exact_match_accuracy": 0.9975945017182131,
+        "label_accuracy": 0.9993827160493827,
+        "micro_f1": 0.9981491728519911,
+        "macro_f1": 0.1836460574424811,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9986254295532646,
+            "recall": 1.0,
+            "f1": 0.9993122420907841,
+            "support": 26154
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.6666666666666666,
+            "recall": 0.05555555555555555,
+            "f1": 0.10256410256410256,
+            "support": 36
+          }
+        }
+      },
+      "compound": {
+        "examples": 2987,
+        "exact_match_accuracy": 0.9896216940073652,
+        "label_accuracy": 0.9967637540453075,
+        "micro_f1": 0.9902977584476413,
+        "macro_f1": 0.22296748945452213,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9902782433791485,
+            "recall": 0.9996615905245347,
+            "f1": 0.9949477938699899,
+            "support": 2955
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.75,
+            "recall": 0.2222222222222222,
+            "f1": 0.34285714285714286,
+            "support": 27
+          }
+        }
+      },
+      "inherited": {
+        "examples": 1280,
+        "exact_match_accuracy": 0.71171875,
+        "label_accuracy": 0.9326822916666667,
+        "micro_f1": 0.8228845495032545,
+        "macro_f1": 0.23640664974409242,
+        "empty_prediction_rate": 0.00078125,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8287073750991277,
+            "recall": 0.9933460076045627,
+            "f1": 0.9035884133160398,
+            "support": 1052
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.609375,
+            "recall": 0.44571428571428573,
+            "f1": 0.5148514851485149,
+            "support": 350
+          }
+        }
+      },
+      "prefix": {
+        "examples": 9254,
+        "exact_match_accuracy": 0.9995677544845473,
+        "label_accuracy": 0.9998739283913263,
+        "micro_f1": 0.9996217647376668,
+        "macro_f1": 0.1666306384205217,
+        "empty_prediction_rate": 0.0001080613788631943,
+        "per_label": {
+          "English": {
+            "precision": 0.9996757808278396,
+            "recall": 0.9998919035779915,
+            "f1": 0.9997838305231301,
+            "support": 9251
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        }
+      },
+      "suffix": {
+        "examples": 9786,
+        "exact_match_accuracy": 0.9983650112405478,
+        "label_accuracy": 0.9994890660126712,
+        "micro_f1": 0.9984670413898825,
+        "macro_f1": 0.16653030612940614,
+        "empty_prediction_rate": 0.00020437359493153485,
+        "per_label": {
+          "English": {
+            "precision": 0.9985690923957482,
+            "recall": 0.9997953336062219,
+            "f1": 0.9991818367764369,
+            "support": 9772
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          }
+        }
+      },
+      "with_relatives": {
+        "examples": 6634,
+        "exact_match_accuracy": 0.8703647874585468,
+        "label_accuracy": 0.9680182896191337,
+        "micro_f1": 0.9061970378011938,
+        "macro_f1": 0.6912507491905925,
+        "empty_prediction_rate": 0.023063008742839914,
+        "per_label": {
+          "English": {
+            "precision": 0.9924605894448252,
+            "recall": 0.9986206896551724,
+            "f1": 0.9955311103471983,
+            "support": 4350
+          },
+          "Middle English": {
+            "precision": 0.8280898876404494,
+            "recall": 0.9892617449664429,
+            "f1": 0.9015290519877676,
+            "support": 745
+          },
+          "French": {
+            "precision": 0.7022900763358778,
+            "recall": 0.3817427385892116,
+            "f1": 0.4946236559139785,
+            "support": 241
+          },
+          "Latin": {
+            "precision": 0.6893939393939394,
+            "recall": 0.32971014492753625,
+            "f1": 0.44607843137254904,
+            "support": 276
+          },
+          "German": {
+            "precision": 0.7692307692307693,
+            "recall": 0.45454545454545453,
+            "f1": 0.5714285714285714,
+            "support": 88
+          },
+          "<OTHER>": {
+            "precision": 0.7173174872665535,
+            "recall": 0.7605760576057605,
+            "f1": 0.7383136740934906,
+            "support": 1111
+          }
+        }
+      },
+      "without_relatives": {
+        "examples": 30676,
+        "exact_match_accuracy": 0.9742143695397053,
+        "label_accuracy": 0.992638110140392,
+        "micro_f1": 0.9779125303600829,
+        "macro_f1": 0.7739009646738148,
+        "empty_prediction_rate": 0.004042248011474768,
+        "per_label": {
+          "English": {
+            "precision": 0.9986254295532646,
+            "recall": 0.9999617663926591,
+            "f1": 0.9992931512083294,
+            "support": 26155
+          },
+          "Middle English": {
+            "precision": 0.8301886792452831,
+            "recall": 0.9903536977491961,
+            "f1": 0.9032258064516129,
+            "support": 311
+          },
+          "French": {
+            "precision": 0.7774086378737541,
+            "recall": 0.585,
+            "f1": 0.6676176890156919,
+            "support": 400
+          },
+          "Latin": {
+            "precision": 0.68,
+            "recall": 0.3422818791946309,
+            "f1": 0.45535714285714285,
+            "support": 298
+          },
+          "German": {
+            "precision": 0.8228346456692913,
+            "recall": 0.6238805970149254,
+            "f1": 0.7096774193548387,
+            "support": 335
+          },
+          "<OTHER>": {
+            "precision": 0.8941070894406222,
+            "recall": 0.922815683853041,
+            "f1": 0.908234579155272,
+            "support": 3239
+          }
+        }
+      }
+    }
+  },
+  "early_fusion_test": {
+    "examples": 37259,
+    "exact_match_accuracy": 0.9543466008212781,
+    "label_accuracy": 0.9879402739382879,
+    "micro_f1": 0.9639263540997645,
+    "macro_f1": 0.7598569811520739,
+    "empty_prediction_rate": 0.008212780804637805,
+    "per_label": {
+      "English": {
+        "precision": 0.9979054850111271,
+        "recall": 0.9998688352570829,
+        "f1": 0.9988861953744349,
+        "support": 30496
+      },
+      "Middle English": {
+        "precision": 0.8041322314049587,
+        "recall": 0.9848178137651822,
+        "f1": 0.8853503184713376,
+        "support": 988
+      },
+      "French": {
+        "precision": 0.7811158798283262,
+        "recall": 0.5237410071942447,
+        "f1": 0.6270456503014643,
+        "support": 695
+      },
+      "Latin": {
+        "precision": 0.7186440677966102,
+        "recall": 0.35510887772194305,
+        "f1": 0.47533632286995514,
+        "support": 597
+      },
+      "German": {
+        "precision": 0.827485380116959,
+        "recall": 0.6331096196868009,
+        "f1": 0.7173637515842839,
+        "support": 447
+      },
+      "<OTHER>": {
+        "precision": 0.8419134396355353,
+        "recall": 0.8688293370944993,
+        "f1": 0.8551596483109671,
+        "support": 4254
+      }
+    },
+    "bce_loss": 0.031916604435007406,
+    "slices": {
+      "affix": {
+        "examples": 8530,
+        "exact_match_accuracy": 0.988862837045721,
+        "label_accuracy": 0.9975771785853849,
+        "micro_f1": 0.992759546887773,
+        "macro_f1": 0.17278332354668233,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9964830011723329,
+            "recall": 1.0,
+            "f1": 0.9982384028185555,
+            "support": 8500
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 35
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 1.0,
+            "recall": 0.0196078431372549,
+            "f1": 0.038461538461538464,
+            "support": 51
+          }
+        }
+      },
+      "borrowing": {
+        "examples": 5471,
+        "exact_match_accuracy": 0.7817583622738074,
+        "label_accuracy": 0.9402303052458417,
+        "micro_f1": 0.818131256952169,
+        "macro_f1": 0.45642424589181335,
+        "empty_prediction_rate": 0.05538292816669713,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.7811158798283262,
+            "recall": 0.5283018867924528,
+            "f1": 0.6303030303030303,
+            "support": 689
+          },
+          "Latin": {
+            "precision": 0.7210884353741497,
+            "recall": 0.38267148014440433,
+            "f1": 0.5,
+            "support": 554
+          },
+          "German": {
+            "precision": 0.8299120234604106,
+            "recall": 0.6345291479820628,
+            "f1": 0.7191867852604829,
+            "support": 446
+          },
+          "<OTHER>": {
+            "precision": 0.855560905151661,
+            "recall": 0.9252798750325436,
+            "f1": 0.8890556597873671,
+            "support": 3841
+          }
+        }
+      },
+      "borrowing_inherited": {
+        "examples": 6699,
+        "exact_match_accuracy": 0.7666815942678011,
+        "label_accuracy": 0.937950937950938,
+        "micro_f1": 0.8158866085929426,
+        "macro_f1": 0.5998389127286817,
+        "empty_prediction_rate": 0.045379907448872964,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8041322314049587,
+            "recall": 0.9878172588832488,
+            "f1": 0.8865603644646924,
+            "support": 985
+          },
+          "French": {
+            "precision": 0.7811158798283262,
+            "recall": 0.5283018867924528,
+            "f1": 0.6303030303030303,
+            "support": 689
+          },
+          "Latin": {
+            "precision": 0.7210884353741497,
+            "recall": 0.38267148014440433,
+            "f1": 0.5,
+            "support": 554
+          },
+          "German": {
+            "precision": 0.8299120234604106,
+            "recall": 0.6345291479820628,
+            "f1": 0.7191867852604829,
+            "support": 446
+          },
+          "<OTHER>": {
+            "precision": 0.8424173318129988,
+            "recall": 0.8845785440613027,
+            "f1": 0.862983296343885,
+            "support": 4176
+          }
+        }
+      },
+      "borrowing_inherited_with_relatives": {
+        "examples": 2148,
+        "exact_match_accuracy": 0.6364059590316573,
+        "label_accuracy": 0.9115456238361266,
+        "micro_f1": 0.7473404255319149,
+        "macro_f1": 0.5477209632574543,
+        "empty_prediction_rate": 0.07495344506517691,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.801452784503632,
+            "recall": 0.9836552748885586,
+            "f1": 0.8832555036691128,
+            "support": 673
+          },
+          "French": {
+            "precision": 0.6956521739130435,
+            "recall": 0.4507042253521127,
+            "f1": 0.5470085470085471,
+            "support": 213
+          },
+          "Latin": {
+            "precision": 0.7380952380952381,
+            "recall": 0.3576923076923077,
+            "f1": 0.48186528497409326,
+            "support": 260
+          },
+          "German": {
+            "precision": 0.8035714285714286,
+            "recall": 0.5232558139534884,
+            "f1": 0.6338028169014085,
+            "support": 86
+          },
+          "<OTHER>": {
+            "precision": 0.7201458523245214,
+            "recall": 0.7618129218900676,
+            "f1": 0.7403936269915652,
+            "support": 1037
+          }
+        }
+      },
+      "borrowing_inherited_without_relatives": {
+        "examples": 4551,
+        "exact_match_accuracy": 0.8281696330476819,
+        "label_accuracy": 0.9504138284626089,
+        "micro_f1": 0.8501217622315697,
+        "macro_f1": 0.6195280678223247,
+        "empty_prediction_rate": 0.03142166556800703,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8098958333333334,
+            "recall": 0.9967948717948718,
+            "f1": 0.8936781609195402,
+            "support": 312
+          },
+          "French": {
+            "precision": 0.8170731707317073,
+            "recall": 0.5630252100840336,
+            "f1": 0.6666666666666666,
+            "support": 476
+          },
+          "Latin": {
+            "precision": 0.7083333333333334,
+            "recall": 0.40476190476190477,
+            "f1": 0.5151515151515151,
+            "support": 294
+          },
+          "German": {
+            "precision": 0.8350877192982457,
+            "recall": 0.6611111111111111,
+            "f1": 0.737984496124031,
+            "support": 360
+          },
+          "<OTHER>": {
+            "precision": 0.8832116788321168,
+            "recall": 0.9251353934374005,
+            "f1": 0.9036875680721954,
+            "support": 3139
+          }
+        }
+      },
+      "compositional": {
+        "examples": 30560,
+        "exact_match_accuracy": 0.9954842931937172,
+        "label_accuracy": 0.9988983420593368,
+        "micro_f1": 0.996698806994607,
+        "macro_f1": 0.17451316107646206,
+        "empty_prediction_rate": 6.544502617801048e-05,
+        "per_label": {
+          "English": {
+            "precision": 0.9979054850111271,
+            "recall": 0.9998688352570829,
+            "f1": 0.9988861953744349,
+            "support": 30496
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.4,
+            "recall": 0.02564102564102564,
+            "f1": 0.04819277108433735,
+            "support": 78
+          }
+        }
+      },
+      "compositional_with_relatives": {
+        "examples": 4252,
+        "exact_match_accuracy": 0.9835371589840075,
+        "label_accuracy": 0.996197867670116,
+        "micro_f1": 0.9886456748214912,
+        "macro_f1": 0.18689021991423738,
+        "empty_prediction_rate": 0.00047036688617121356,
+        "per_label": {
+          "English": {
+            "precision": 0.9934102141680395,
+            "recall": 0.9992897727272727,
+            "f1": 0.9963413194854243,
+            "support": 4224
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 31
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.5,
+            "recall": 0.07142857142857142,
+            "f1": 0.125,
+            "support": 28
+          }
+        }
+      },
+      "compositional_without_relatives": {
+        "examples": 26308,
+        "exact_match_accuracy": 0.9974152349095332,
+        "label_accuracy": 0.9993348031017181,
+        "micro_f1": 0.9980055843637814,
+        "macro_f1": 0.1665493828334506,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9986315429353404,
+            "recall": 0.9999619366626066,
+            "f1": 0.9992962970007037,
+            "support": 26272
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 50
+          }
+        }
+      },
+      "compound": {
+        "examples": 3043,
+        "exact_match_accuracy": 0.9911271771278344,
+        "label_accuracy": 0.9973162449337277,
+        "micro_f1": 0.9919553439500903,
+        "macro_f1": 0.17936774973885317,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9927679158448389,
+            "recall": 0.9996689837802052,
+            "f1": 0.9962064984331189,
+            "support": 3021
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.3333333333333333,
+            "recall": 0.045454545454545456,
+            "f1": 0.08,
+            "support": 22
+          }
+        }
+      },
+      "inherited": {
+        "examples": 1228,
+        "exact_match_accuracy": 0.6995114006514658,
+        "label_accuracy": 0.9277958740499457,
+        "micro_f1": 0.8071065989847716,
+        "macro_f1": 0.23041222821180782,
+        "empty_prediction_rate": 0.0008143322475570033,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8041322314049587,
+            "recall": 0.9908350305498982,
+            "f1": 0.8877737226277372,
+            "support": 982
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.6060606060606061,
+            "recall": 0.417910447761194,
+            "f1": 0.49469964664310956,
+            "support": 335
+          }
+        }
+      },
+      "prefix": {
+        "examples": 9250,
+        "exact_match_accuracy": 0.9995675675675676,
+        "label_accuracy": 0.9998738738738738,
+        "micro_f1": 0.9996216420734014,
+        "macro_f1": 0.16663963525616768,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9996756756756757,
+            "recall": 1.0,
+            "f1": 0.999837811537006,
+            "support": 9247
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        }
+      },
+      "suffix": {
+        "examples": 9737,
+        "exact_match_accuracy": 0.9987675875526343,
+        "label_accuracy": 0.9996234295299716,
+        "micro_f1": 0.9988701725554643,
+        "macro_f1": 0.16656390230534718,
+        "empty_prediction_rate": 0.00020540207456095307,
+        "per_label": {
+          "English": {
+            "precision": 0.9990754057941237,
+            "recall": 0.9996916118421053,
+            "f1": 0.9993834138320831,
+            "support": 9728
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      },
+      "with_relatives": {
+        "examples": 6400,
+        "exact_match_accuracy": 0.86703125,
+        "label_accuracy": 0.9677864583333333,
+        "micro_f1": 0.9052470317885868,
+        "macro_f1": 0.7045651096307796,
+        "empty_prediction_rate": 0.02546875,
+        "per_label": {
+          "English": {
+            "precision": 0.9934102141680395,
+            "recall": 0.9992897727272727,
+            "f1": 0.9963413194854243,
+            "support": 4224
+          },
+          "Middle English": {
+            "precision": 0.801452784503632,
+            "recall": 0.9792899408284024,
+            "f1": 0.881491344873502,
+            "support": 676
+          },
+          "French": {
+            "precision": 0.6956521739130435,
+            "recall": 0.44651162790697674,
+            "f1": 0.5439093484419264,
+            "support": 215
+          },
+          "Latin": {
+            "precision": 0.7322834645669292,
+            "recall": 0.31958762886597936,
+            "f1": 0.4449760765550239,
+            "support": 291
+          },
+          "German": {
+            "precision": 0.7894736842105263,
+            "recall": 0.5232558139534884,
+            "f1": 0.6293706293706294,
+            "support": 86
+          },
+          "<OTHER>": {
+            "precision": 0.7193460490463215,
+            "recall": 0.7436619718309859,
+            "f1": 0.7313019390581718,
+            "support": 1065
+          }
+        }
+      },
+      "without_relatives": {
+        "examples": 30859,
+        "exact_match_accuracy": 0.9724553614828737,
+        "label_accuracy": 0.9921200730202966,
+        "micro_f1": 0.9763460384883513,
+        "macro_f1": 0.7819776034702485,
+        "empty_prediction_rate": 0.00463398036229301,
+        "per_label": {
+          "English": {
+            "precision": 0.9986315429353404,
+            "recall": 0.9999619366626066,
+            "f1": 0.9992962970007037,
+            "support": 26272
+          },
+          "Middle English": {
+            "precision": 0.8098958333333334,
+            "recall": 0.9967948717948718,
+            "f1": 0.8936781609195402,
+            "support": 312
+          },
+          "French": {
+            "precision": 0.8170731707317073,
+            "recall": 0.5583333333333333,
+            "f1": 0.6633663366336634,
+            "support": 480
+          },
+          "Latin": {
+            "precision": 0.7083333333333334,
+            "recall": 0.3888888888888889,
+            "f1": 0.5021097046413502,
+            "support": 306
+          },
+          "German": {
+            "precision": 0.8350877192982457,
+            "recall": 0.6592797783933518,
+            "f1": 0.7368421052631579,
+            "support": 361
+          },
+          "<OTHER>": {
+            "precision": 0.882943143812709,
+            "recall": 0.9106302916274694,
+            "f1": 0.8965730163630751,
+            "support": 3189
+          }
+        }
+      }
+    }
+  },
+  "early_fusion_test_without_messages": {
+    "examples": 37259,
+    "exact_match_accuracy": 0.9540782092917147,
+    "label_accuracy": 0.9874392764164363,
+    "micro_f1": 0.9623471358077665,
+    "macro_f1": 0.7504216530116251,
+    "empty_prediction_rate": 0.008239619957594138,
+    "per_label": {
+      "English": {
+        "precision": 0.9979056906312379,
+        "recall": 0.9999672088142707,
+        "f1": 0.9989353861272623,
+        "support": 30496
+      },
+      "Middle English": {
+        "precision": 0.8008163265306123,
+        "recall": 0.992914979757085,
+        "f1": 0.8865793041120651,
+        "support": 988
+      },
+      "French": {
+        "precision": 0.7624190064794817,
+        "recall": 0.5079136690647482,
+        "f1": 0.6096718480138169,
+        "support": 695
+      },
+      "Latin": {
+        "precision": 0.6923076923076923,
+        "recall": 0.3316582914572864,
+        "f1": 0.44847112117780297,
+        "support": 597
+      },
+      "German": {
+        "precision": 0.8226744186046512,
+        "recall": 0.6331096196868009,
+        "f1": 0.7155499367888748,
+        "support": 447
+      },
+      "<OTHER>": {
+        "precision": 0.8465182378019895,
+        "recall": 0.840150446638458,
+        "f1": 0.8433223218499292,
+        "support": 4254
+      }
+    },
+    "bce_loss": 0.03319521557225053,
+    "slices": {
+      "affix": {
+        "examples": 8530,
+        "exact_match_accuracy": 0.9889800703399766,
+        "label_accuracy": 0.9975771785853849,
+        "micro_f1": 0.9927587012380285,
+        "macro_f1": 0.1663730671364259,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9964830011723329,
+            "recall": 1.0,
+            "f1": 0.9982384028185555,
+            "support": 8500
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 35
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 51
+          }
+        }
+      },
+      "borrowing": {
+        "examples": 5471,
+        "exact_match_accuracy": 0.7777371595686347,
+        "label_accuracy": 0.9379150673246817,
+        "micro_f1": 0.8105243584975828,
+        "macro_f1": 0.44766412557731305,
+        "empty_prediction_rate": 0.05611405593127399,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.7624190064794817,
+            "recall": 0.5123367198838897,
+            "f1": 0.6128472222222222,
+            "support": 689
+          },
+          "Latin": {
+            "precision": 0.6923076923076923,
+            "recall": 0.3574007220216607,
+            "f1": 0.4714285714285714,
+            "support": 554
+          },
+          "German": {
+            "precision": 0.8250728862973761,
+            "recall": 0.6345291479820628,
+            "f1": 0.7173637515842839,
+            "support": 446
+          },
+          "<OTHER>": {
+            "precision": 0.8533042846768337,
+            "recall": 0.9177297578755532,
+            "f1": 0.8843452082288008,
+            "support": 3841
+          }
+        }
+      },
+      "borrowing_inherited": {
+        "examples": 6699,
+        "exact_match_accuracy": 0.7644424540976265,
+        "label_accuracy": 0.935064935064935,
+        "micro_f1": 0.8050492978786974,
+        "macro_f1": 0.5901131252934285,
+        "empty_prediction_rate": 0.045827735482907896,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8008163265306123,
+            "recall": 0.9959390862944163,
+            "f1": 0.8877828054298642,
+            "support": 985
+          },
+          "French": {
+            "precision": 0.7624190064794817,
+            "recall": 0.5123367198838897,
+            "f1": 0.6128472222222222,
+            "support": 689
+          },
+          "Latin": {
+            "precision": 0.6923076923076923,
+            "recall": 0.3574007220216607,
+            "f1": 0.4714285714285714,
+            "support": 554
+          },
+          "German": {
+            "precision": 0.8250728862973761,
+            "recall": 0.6345291479820628,
+            "f1": 0.7173637515842839,
+            "support": 446
+          },
+          "<OTHER>": {
+            "precision": 0.8467187870172945,
+            "recall": 0.8558429118773946,
+            "f1": 0.8512564010956294,
+            "support": 4176
+          }
+        }
+      },
+      "borrowing_inherited_with_relatives": {
+        "examples": 2148,
+        "exact_match_accuracy": 0.6294227188081937,
+        "label_accuracy": 0.9025450031036624,
+        "micro_f1": 0.7115296279283417,
+        "macro_f1": 0.5161284776698499,
+        "empty_prediction_rate": 0.07635009310986965,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.7966706302021404,
+            "recall": 0.9955423476968797,
+            "f1": 0.8850726552179656,
+            "support": 673
+          },
+          "French": {
+            "precision": 0.6296296296296297,
+            "recall": 0.39906103286384975,
+            "f1": 0.4885057471264368,
+            "support": 213
+          },
+          "Latin": {
+            "precision": 0.6694915254237288,
+            "recall": 0.3038461538461538,
+            "f1": 0.41798941798941797,
+            "support": 260
+          },
+          "German": {
+            "precision": 0.7758620689655172,
+            "recall": 0.5232558139534884,
+            "f1": 0.625,
+            "support": 86
+          },
+          "<OTHER>": {
+            "precision": 0.7181136120042872,
+            "recall": 0.6460945033751205,
+            "f1": 0.6802030456852792,
+            "support": 1037
+          }
+        }
+      },
+      "borrowing_inherited_without_relatives": {
+        "examples": 4551,
+        "exact_match_accuracy": 0.8281696330476819,
+        "label_accuracy": 0.9504138284626089,
+        "micro_f1": 0.8501217622315697,
+        "macro_f1": 0.6195280678223247,
+        "empty_prediction_rate": 0.03142166556800703,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8098958333333334,
+            "recall": 0.9967948717948718,
+            "f1": 0.8936781609195402,
+            "support": 312
+          },
+          "French": {
+            "precision": 0.8170731707317073,
+            "recall": 0.5630252100840336,
+            "f1": 0.6666666666666666,
+            "support": 476
+          },
+          "Latin": {
+            "precision": 0.7083333333333334,
+            "recall": 0.40476190476190477,
+            "f1": 0.5151515151515151,
+            "support": 294
+          },
+          "German": {
+            "precision": 0.8350877192982457,
+            "recall": 0.6611111111111111,
+            "f1": 0.737984496124031,
+            "support": 360
+          },
+          "<OTHER>": {
+            "precision": 0.8832116788321168,
+            "recall": 0.9251353934374005,
+            "f1": 0.9036875680721954,
+            "support": 3139
+          }
+        }
+      },
+      "compositional": {
+        "examples": 30560,
+        "exact_match_accuracy": 0.9956479057591623,
+        "label_accuracy": 0.9989201570680628,
+        "micro_f1": 0.9967640713865464,
+        "macro_f1": 0.16648923102121038,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9979056906312379,
+            "recall": 0.9999672088142707,
+            "f1": 0.9989353861272623,
+            "support": 30496
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 78
+          }
+        }
+      },
+      "compositional_with_relatives": {
+        "examples": 4252,
+        "exact_match_accuracy": 0.9847130761994356,
+        "label_accuracy": 0.996354656632173,
+        "micro_f1": 0.9891113452757289,
+        "macro_f1": 0.1661160924964606,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.993414863593603,
+            "recall": 1.0,
+            "f1": 0.9966965549787635,
+            "support": 4224
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 31
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 28
+          }
+        }
+      },
+      "compositional_without_relatives": {
+        "examples": 26308,
+        "exact_match_accuracy": 0.9974152349095332,
+        "label_accuracy": 0.9993348031017181,
+        "micro_f1": 0.9980055843637814,
+        "macro_f1": 0.1665493828334506,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9986315429353404,
+            "recall": 0.9999619366626066,
+            "f1": 0.9992962970007037,
+            "support": 26272
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 50
+          }
+        }
+      },
+      "compound": {
+        "examples": 3043,
+        "exact_match_accuracy": 0.9914558001971738,
+        "label_accuracy": 0.9973162449337277,
+        "micro_f1": 0.9919527015930366,
+        "macro_f1": 0.16603441640551983,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9927679158448389,
+            "recall": 0.9996689837802052,
+            "f1": 0.9962064984331189,
+            "support": 3021
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22
+          }
+        }
+      },
+      "inherited": {
+        "examples": 1228,
+        "exact_match_accuracy": 0.7052117263843648,
+        "label_accuracy": 0.9223669923995657,
+        "micro_f1": 0.7826747720364742,
+        "macro_f1": 0.18659630231793667,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Middle English": {
+            "precision": 0.8008163265306123,
+            "recall": 0.9989816700610998,
+            "f1": 0.8889895786135025,
+            "support": 982
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.5444444444444444,
+            "recall": 0.14626865671641792,
+            "f1": 0.23058823529411765,
+            "support": 335
+          }
+        }
+      },
+      "prefix": {
+        "examples": 9250,
+        "exact_match_accuracy": 0.9995675675675676,
+        "label_accuracy": 0.9998738738738738,
+        "micro_f1": 0.9996216420734014,
+        "macro_f1": 0.16663963525616768,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9996756756756757,
+            "recall": 1.0,
+            "f1": 0.999837811537006,
+            "support": 9247
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        }
+      },
+      "suffix": {
+        "examples": 9737,
+        "exact_match_accuracy": 0.9990756906644757,
+        "label_accuracy": 0.9996918968881585,
+        "micro_f1": 0.9990756906644757,
+        "macro_f1": 0.16658960527442418,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.9990756906644757,
+            "recall": 1.0,
+            "f1": 0.9995376316465451,
+            "support": 9728
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      },
+      "with_relatives": {
+        "examples": 6400,
+        "exact_match_accuracy": 0.86546875,
+        "label_accuracy": 0.9648697916666666,
+        "micro_f1": 0.8953858084528887,
+        "macro_f1": 0.6739002636221287,
+        "empty_prediction_rate": 0.025625,
+        "per_label": {
+          "English": {
+            "precision": 0.993414863593603,
+            "recall": 1.0,
+            "f1": 0.9966965549787635,
+            "support": 4224
+          },
+          "Middle English": {
+            "precision": 0.7966706302021404,
+            "recall": 0.9911242603550295,
+            "f1": 0.8833223467369808,
+            "support": 676
+          },
+          "French": {
+            "precision": 0.6296296296296297,
+            "recall": 0.3953488372093023,
+            "f1": 0.4857142857142857,
+            "support": 215
+          },
+          "Latin": {
+            "precision": 0.6694915254237288,
+            "recall": 0.27147766323024053,
+            "f1": 0.3863080684596577,
+            "support": 291
+          },
+          "German": {
+            "precision": 0.7627118644067796,
+            "recall": 0.5232558139534884,
+            "f1": 0.6206896551724138,
+            "support": 86
+          },
+          "<OTHER>": {
+            "precision": 0.7181136120042872,
+            "recall": 0.6291079812206573,
+            "f1": 0.6706706706706707,
+            "support": 1065
+          }
+        }
+      },
+      "without_relatives": {
+        "examples": 30859,
+        "exact_match_accuracy": 0.9724553614828737,
+        "label_accuracy": 0.9921200730202966,
+        "micro_f1": 0.9763460384883513,
+        "macro_f1": 0.7819776034702485,
+        "empty_prediction_rate": 0.00463398036229301,
+        "per_label": {
+          "English": {
+            "precision": 0.9986315429353404,
+            "recall": 0.9999619366626066,
+            "f1": 0.9992962970007037,
+            "support": 26272
+          },
+          "Middle English": {
+            "precision": 0.8098958333333334,
+            "recall": 0.9967948717948718,
+            "f1": 0.8936781609195402,
+            "support": 312
+          },
+          "French": {
+            "precision": 0.8170731707317073,
+            "recall": 0.5583333333333333,
+            "f1": 0.6633663366336634,
+            "support": 480
+          },
+          "Latin": {
+            "precision": 0.7083333333333334,
+            "recall": 0.3888888888888889,
+            "f1": 0.5021097046413502,
+            "support": 306
+          },
+          "German": {
+            "precision": 0.8350877192982457,
+            "recall": 0.6592797783933518,
+            "f1": 0.7368421052631579,
+            "support": 361
+          },
+          "<OTHER>": {
+            "precision": 0.882943143812709,
+            "recall": 0.9106302916274694,
+            "f1": 0.8965730163630751,
+            "support": 3189
+          }
+        }
+      }
+    }
+  },
+  "majority_test": {
+    "examples": 37259,
+    "exact_match_accuracy": 0.8166885853082476,
+    "label_accuracy": 0.9385204469613606,
+    "micro_f1": 0.8160993363305502,
+    "macro_f1": 0.15003074803827515,
+    "empty_prediction_rate": 0.0,
+    "per_label": {
+      "English": {
+        "precision": 0.8184868085563219,
+        "recall": 1.0,
+        "f1": 0.9001844882296509,
+        "support": 30496
+      },
+      "Middle English": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 988
+      },
+      "French": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 695
+      },
+      "Latin": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 597
+      },
+      "German": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 447
+      },
+      "<OTHER>": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4254
+      }
+    },
+    "per_language": {
+      "English": {
+        "examples": 37259,
+        "exact_match_accuracy": 0.8166885853082476,
+        "label_accuracy": 0.9385204469613606,
+        "micro_f1": 0.8160993363305502,
+        "macro_f1": 0.15003074803827515,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "English": {
+            "precision": 0.8184868085563219,
+            "recall": 1.0,
+            "f1": 0.9001844882296509,
+            "support": 30496
+          },
+          "Middle English": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 988
+          },
+          "French": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 695
+          },
+          "Latin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 597
+          },
+          "German": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 447
+          },
+          "<OTHER>": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4254
+          }
+        }
+      }
+    },
+    "most_frequent_label_by_language": {
+      "English": "English"
+    }
+  },
+  "notes": [
+    "Test examples are scored only after selecting the best checkpoint.",
+    "early_fusion_test_without_messages is the same model and test examples with every edge removed; its gap to early_fusion_test is what the model takes from the graph.",
+    "Slices: relatives are citations from other entries; parent task also splits by mechanism.",
+    "Neighbours' spellings are visible, so a target's hidden parent can be read when another entry cites it too.",
+    "No test-set threshold tuning or empty-prediction argmax fallback is applied."
+  ]
+}

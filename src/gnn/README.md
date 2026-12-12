@@ -12,6 +12,7 @@ data first (see `src/lstm_baseline/README.md`).
 
 - `src/gnn/build_graph.py` (CLI: `uv run gnn-build`)
 - `src/gnn/train_gnn.py` (CLI: `uv run gnn-train`)
+- Committed results: `results/gnn/runs/*/{metrics.json,history.csv}`
 
 ## 2. Build the graph (once, about 20 seconds)
 

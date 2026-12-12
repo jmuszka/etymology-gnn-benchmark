@@ -1,0 +1,610 @@
+{
+  "status": "complete",
+  "config": {
+    "model": "early fusion control: same network, no graph inputs",
+    "task": "fine",
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "num_bases": 8,
+    "relation_types": 54,
+    "node_features": [
+      "language",
+      "is_target",
+      "spelling"
+    ],
+    "uses_spelling": true,
+    "spelling_nodes": "center",
+    "spelling_encoder": {
+      "embedding_dim": 128,
+      "hidden_dim": 128,
+      "num_layers": 1,
+      "bidirectional": false
+    },
+    "mechanism_input": "token",
+    "multilingual": false,
+    "vocabulary_size": 214,
+    "sequence_truncation": null,
+    "output_inputs": [
+      "target after graph layers",
+      "target spelling"
+    ],
+    "fanout": [
+      25,
+      10
+    ],
+    "target_masking": "Not applicable: every edge and citation count is removed, in training and evaluation.",
+    "hide_heldout_entries": false,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "BCEWithLogitsLoss",
+    "batch_size": 64,
+    "max_epochs": 50,
+    "patience": 5,
+    "seed": 42,
+    "threshold": 0.5,
+    "threads": 1,
+    "device": "cpu",
+    "target_names": [
+      "affix",
+      "borrowing",
+      "compound",
+      "inherited",
+      "prefix",
+      "suffix"
+    ],
+    "graph_nodes": 3686601,
+    "graph_edges": 6146951,
+    "sample_counts": {
+      "train": 290600,
+      "validation": 36325,
+      "test": 36326
+    },
+    "samples_with_relatives": {
+      "train": 52203,
+      "validation": 6584,
+      "test": 6406
+    },
+    "source_sha256": "42102aba2c83158ebd1243a9b1bf734d85378eadd47fd8239c3d229c95007b6a",
+    "prepared_manifest_sha256": "3a4c28ecd0e092e9019199d333581efb4069054c7076ce85eb6593e5fd3dd0c9",
+    "graph_summary_sha256": "4905d9b90eb5079816752a1daad56af138f51b92fadd0abb5c92b3fdbc89e4bd",
+    "split_seed": 42,
+    "torch_version": "2.15.0",
+    "python_version": "3.13.18",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "accuracy_definition": "Exact equality of predicted and gold label sets at the recorded threshold.",
+    "comparability": "Method reimplementation on a different, incompletely verified data source.",
+    "graph_inputs": false
+  },
+  "best_epoch": 10,
+  "epochs_run": 15,
+  "best_validation_bce": 0.23409794386222457,
+  "training_and_validation_seconds": 3463.9666832500006,
+  "parameter_count": 1608422,
+  "early_fusion_validation": {
+    "examples": 36325,
+    "exact_match_accuracy": 0.6310254645560909,
+    "label_accuracy": 0.8988070658407892,
+    "micro_f1": 0.6818608005769924,
+    "macro_f1": 0.619865353977853,
+    "empty_prediction_rate": 0.12335856847900895,
+    "per_label": {
+      "affix": {
+        "precision": 0.631514657980456,
+        "recall": 0.18142472803836707,
+        "f1": 0.28187187641980915,
+        "support": 8549
+      },
+      "borrowing": {
+        "precision": 0.8695742471443406,
+        "recall": 0.7676934360102677,
+        "f1": 0.8154640179180056,
+        "support": 5454
+      },
+      "compound": {
+        "precision": 0.759449071108264,
+        "recall": 0.7937730164044191,
+        "f1": 0.7762317891635292,
+        "support": 2987
+      },
+      "inherited": {
+        "precision": 0.7351351351351352,
+        "recall": 0.2125,
+        "f1": 0.3296969696969697,
+        "support": 1280
+      },
+      "prefix": {
+        "precision": 0.7541512477464655,
+        "recall": 0.8588718392046683,
+        "f1": 0.8031122113878644,
+        "support": 9254
+      },
+      "suffix": {
+        "precision": 0.6819751703537758,
+        "recall": 0.7465767422848968,
+        "f1": 0.7128152592809406,
+        "support": 9786
+      }
+    },
+    "bce_loss": 0.23409794386222457,
+    "slices": {
+      "with_relatives": {
+        "examples": 6584,
+        "exact_match_accuracy": 0.42542527339003644,
+        "label_accuracy": 0.8422438234102876,
+        "micro_f1": 0.5000802181934862,
+        "macro_f1": 0.5225266948114747,
+        "empty_prediction_rate": 0.19532199270959902,
+        "per_label": {
+          "affix": {
+            "precision": 0.7085714285714285,
+            "recall": 0.15352868345026827,
+            "f1": 0.25237449118046135,
+            "support": 2423
+          },
+          "borrowing": {
+            "precision": 0.7812206572769953,
+            "recall": 0.5888181174805379,
+            "f1": 0.6715092816787732,
+            "support": 1413
+          },
+          "compound": {
+            "precision": 0.6693227091633466,
+            "recall": 0.7466666666666667,
+            "f1": 0.7058823529411765,
+            "support": 450
+          },
+          "inherited": {
+            "precision": 0.8210862619808307,
+            "recall": 0.2754555198285102,
+            "f1": 0.41252006420545745,
+            "support": 933
+          },
+          "prefix": {
+            "precision": 0.42818181818181816,
+            "recall": 0.7708674304418985,
+            "f1": 0.5505552308591467,
+            "support": 611
+          },
+          "suffix": {
+            "precision": 0.4652054794520548,
+            "recall": 0.6500765696784073,
+            "f1": 0.5423187480038326,
+            "support": 1306
+          }
+        }
+      },
+      "without_relatives": {
+        "examples": 29741,
+        "exact_match_accuracy": 0.6765408022595071,
+        "label_accuracy": 0.9113289174316039,
+        "micro_f1": 0.721715119857894,
+        "macro_f1": 0.59799208882449,
+        "empty_prediction_rate": 0.10742745704582898,
+        "per_label": {
+          "affix": {
+            "precision": 0.6105644743656137,
+            "recall": 0.19245837414299707,
+            "f1": 0.2926647635596376,
+            "support": 6126
+          },
+          "borrowing": {
+            "precision": 0.8946666666666667,
+            "recall": 0.8302400395941598,
+            "f1": 0.8612501604415351,
+            "support": 4041
+          },
+          "compound": {
+            "precision": 0.7767175572519084,
+            "recall": 0.8021284982262514,
+            "f1": 0.7892185379096374,
+            "support": 2537
+          },
+          "inherited": {
+            "precision": 0.2631578947368421,
+            "recall": 0.043227665706051875,
+            "f1": 0.07425742574257425,
+            "support": 347
+          },
+          "prefix": {
+            "precision": 0.792138997775188,
+            "recall": 0.8650931389563808,
+            "f1": 0.8270102864727353,
+            "support": 8643
+          },
+          "suffix": {
+            "precision": 0.7264851485148515,
+            "recall": 0.761438679245283,
+            "f1": 0.7435513588208199,
+            "support": 8480
+          }
+        }
+      }
+    }
+  },
+  "early_fusion_test": {
+    "examples": 36326,
+    "exact_match_accuracy": 0.6330727302758354,
+    "label_accuracy": 0.8990989006955532,
+    "micro_f1": 0.6830119057914613,
+    "macro_f1": 0.6269751402324589,
+    "empty_prediction_rate": 0.12164840610031383,
+    "per_label": {
+      "affix": {
+        "precision": 0.627925426418088,
+        "recall": 0.18558030480656507,
+        "f1": 0.28648991041534705,
+        "support": 8530
+      },
+      "borrowing": {
+        "precision": 0.8684156166081388,
+        "recall": 0.7684152805702796,
+        "f1": 0.8153607447633825,
+        "support": 5471
+      },
+      "compound": {
+        "precision": 0.77228992944195,
+        "recall": 0.7913243509694381,
+        "f1": 0.7816912838824867,
+        "support": 3043
+      },
+      "inherited": {
+        "precision": 0.7310513447432763,
+        "recall": 0.24348534201954397,
+        "f1": 0.36530238240684176,
+        "support": 1228
+      },
+      "prefix": {
+        "precision": 0.7486950744993831,
+        "recall": 0.8528648648648649,
+        "f1": 0.7973922272198919,
+        "support": 9250
+      },
+      "suffix": {
+        "precision": 0.6836248012718601,
+        "recall": 0.7507445825202834,
+        "f1": 0.7156142927068038,
+        "support": 9737
+      }
+    },
+    "bce_loss": 0.23399182299481924,
+    "slices": {
+      "with_relatives": {
+        "examples": 6406,
+        "exact_match_accuracy": 0.44161723384327195,
+        "label_accuracy": 0.8457435737329587,
+        "micro_f1": 0.5118959413847041,
+        "macro_f1": 0.5381693563047986,
+        "empty_prediction_rate": 0.18482672494536373,
+        "per_label": {
+          "affix": {
+            "precision": 0.6793168880455408,
+            "recall": 0.15305686190679776,
+            "f1": 0.24982554082344732,
+            "support": 2339
+          },
+          "borrowing": {
+            "precision": 0.7905027932960894,
+            "recall": 0.6188046647230321,
+            "f1": 0.6941946034341783,
+            "support": 1372
+          },
+          "compound": {
+            "precision": 0.7184873949579832,
+            "recall": 0.75,
+            "f1": 0.7339055793991416,
+            "support": 456
+          },
+          "inherited": {
+            "precision": 0.8201219512195121,
+            "recall": 0.3142523364485981,
+            "f1": 0.4543918918918919,
+            "support": 856
+          },
+          "prefix": {
+            "precision": 0.4233183856502242,
+            "recall": 0.7959527824620574,
+            "f1": 0.5526932084309133,
+            "support": 593
+          },
+          "suffix": {
+            "precision": 0.4690721649484536,
+            "recall": 0.6474308300395257,
+            "f1": 0.5440053138492196,
+            "support": 1265
+          }
+        }
+      },
+      "without_relatives": {
+        "examples": 29920,
+        "exact_match_accuracy": 0.6740641711229947,
+        "label_accuracy": 0.910522504456328,
+        "micro_f1": 0.7193304328073946,
+        "macro_f1": 0.6068022241131726,
+        "empty_prediction_rate": 0.1081216577540107,
+        "per_label": {
+          "affix": {
+            "precision": 0.6143430290872618,
+            "recall": 0.1978678727184623,
+            "f1": 0.29932803909590716,
+            "support": 6191
+          },
+          "borrowing": {
+            "precision": 0.8906291478630209,
+            "recall": 0.818492315198829,
+            "f1": 0.8530383930841596,
+            "support": 4099
+          },
+          "compound": {
+            "precision": 0.7819833459500378,
+            "recall": 0.7986084267491302,
+            "f1": 0.7902084528590553,
+            "support": 2587
+          },
+          "inherited": {
+            "precision": 0.37037037037037035,
+            "recall": 0.08064516129032258,
+            "f1": 0.13245033112582782,
+            "support": 372
+          },
+          "prefix": {
+            "precision": 0.7872001698153258,
+            "recall": 0.8567633129259559,
+            "f1": 0.8205099839592898,
+            "support": 8657
+          },
+          "suffix": {
+            "precision": 0.7254945791885549,
+            "recall": 0.7661709159584513,
+            "f1": 0.7452781445547965,
+            "support": 8472
+          }
+        }
+      }
+    }
+  },
+  "early_fusion_test_without_messages": {
+    "examples": 36326,
+    "exact_match_accuracy": 0.6330727302758354,
+    "label_accuracy": 0.8990989006955532,
+    "micro_f1": 0.6830119057914613,
+    "macro_f1": 0.6269751402324589,
+    "empty_prediction_rate": 0.12164840610031383,
+    "per_label": {
+      "affix": {
+        "precision": 0.627925426418088,
+        "recall": 0.18558030480656507,
+        "f1": 0.28648991041534705,
+        "support": 8530
+      },
+      "borrowing": {
+        "precision": 0.8684156166081388,
+        "recall": 0.7684152805702796,
+        "f1": 0.8153607447633825,
+        "support": 5471
+      },
+      "compound": {
+        "precision": 0.77228992944195,
+        "recall": 0.7913243509694381,
+        "f1": 0.7816912838824867,
+        "support": 3043
+      },
+      "inherited": {
+        "precision": 0.7310513447432763,
+        "recall": 0.24348534201954397,
+        "f1": 0.36530238240684176,
+        "support": 1228
+      },
+      "prefix": {
+        "precision": 0.7486950744993831,
+        "recall": 0.8528648648648649,
+        "f1": 0.7973922272198919,
+        "support": 9250
+      },
+      "suffix": {
+        "precision": 0.6836248012718601,
+        "recall": 0.7507445825202834,
+        "f1": 0.7156142927068038,
+        "support": 9737
+      }
+    },
+    "bce_loss": 0.23399182299481924,
+    "slices": {
+      "with_relatives": {
+        "examples": 6406,
+        "exact_match_accuracy": 0.44161723384327195,
+        "label_accuracy": 0.8457435737329587,
+        "micro_f1": 0.5118959413847041,
+        "macro_f1": 0.5381693563047986,
+        "empty_prediction_rate": 0.18482672494536373,
+        "per_label": {
+          "affix": {
+            "precision": 0.6793168880455408,
+            "recall": 0.15305686190679776,
+            "f1": 0.24982554082344732,
+            "support": 2339
+          },
+          "borrowing": {
+            "precision": 0.7905027932960894,
+            "recall": 0.6188046647230321,
+            "f1": 0.6941946034341783,
+            "support": 1372
+          },
+          "compound": {
+            "precision": 0.7184873949579832,
+            "recall": 0.75,
+            "f1": 0.7339055793991416,
+            "support": 456
+          },
+          "inherited": {
+            "precision": 0.8201219512195121,
+            "recall": 0.3142523364485981,
+            "f1": 0.4543918918918919,
+            "support": 856
+          },
+          "prefix": {
+            "precision": 0.4233183856502242,
+            "recall": 0.7959527824620574,
+            "f1": 0.5526932084309133,
+            "support": 593
+          },
+          "suffix": {
+            "precision": 0.4690721649484536,
+            "recall": 0.6474308300395257,
+            "f1": 0.5440053138492196,
+            "support": 1265
+          }
+        }
+      },
+      "without_relatives": {
+        "examples": 29920,
+        "exact_match_accuracy": 0.6740641711229947,
+        "label_accuracy": 0.910522504456328,
+        "micro_f1": 0.7193304328073946,
+        "macro_f1": 0.6068022241131726,
+        "empty_prediction_rate": 0.1081216577540107,
+        "per_label": {
+          "affix": {
+            "precision": 0.6143430290872618,
+            "recall": 0.1978678727184623,
+            "f1": 0.29932803909590716,
+            "support": 6191
+          },
+          "borrowing": {
+            "precision": 0.8906291478630209,
+            "recall": 0.818492315198829,
+            "f1": 0.8530383930841596,
+            "support": 4099
+          },
+          "compound": {
+            "precision": 0.7819833459500378,
+            "recall": 0.7986084267491302,
+            "f1": 0.7902084528590553,
+            "support": 2587
+          },
+          "inherited": {
+            "precision": 0.37037037037037035,
+            "recall": 0.08064516129032258,
+            "f1": 0.13245033112582782,
+            "support": 372
+          },
+          "prefix": {
+            "precision": 0.7872001698153258,
+            "recall": 0.8567633129259559,
+            "f1": 0.8205099839592898,
+            "support": 8657
+          },
+          "suffix": {
+            "precision": 0.7254945791885549,
+            "recall": 0.7661709159584513,
+            "f1": 0.7452781445547965,
+            "support": 8472
+          }
+        }
+      }
+    }
+  },
+  "majority_test": {
+    "examples": 36326,
+    "exact_match_accuracy": 0.2566206023234047,
+    "label_accuracy": 0.7517342949953202,
+    "micro_f1": 0.26464632737650334,
+    "macro_f1": 0.07046146943678584,
+    "empty_prediction_rate": 0.0,
+    "per_label": {
+      "affix": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 8530
+      },
+      "borrowing": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5471
+      },
+      "compound": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3043
+      },
+      "inherited": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1228
+      },
+      "prefix": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9250
+      },
+      "suffix": {
+        "precision": 0.26804492649892636,
+        "recall": 1.0,
+        "f1": 0.4227688166207151,
+        "support": 9737
+      }
+    },
+    "per_language": {
+      "English": {
+        "examples": 36326,
+        "exact_match_accuracy": 0.2566206023234047,
+        "label_accuracy": 0.7517342949953202,
+        "micro_f1": 0.26464632737650334,
+        "macro_f1": 0.07046146943678584,
+        "empty_prediction_rate": 0.0,
+        "per_label": {
+          "affix": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8530
+          },
+          "borrowing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5471
+          },
+          "compound": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3043
+          },
+          "inherited": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1228
+          },
+          "prefix": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9250
+          },
+          "suffix": {
+            "precision": 0.26804492649892636,
+            "recall": 1.0,
+            "f1": 0.4227688166207151,
+            "support": 9737
+          }
+        }
+      }
+    },
+    "most_frequent_label_by_language": {
+      "English": "suffix"
+    }
+  },
+  "notes": [
+    "Test examples are scored only after selecting the best checkpoint.",
+    "early_fusion_test_without_messages is the same model and test examples with every edge removed; its gap to early_fusion_test is what the model takes from the graph.",
+    "Slices: relatives are citations from other entries; parent task also splits by mechanism.",
+    "Neighbours' spellings are visible, so a target's hidden parent can be read when another entry cites it too.",
+    "No test-set threshold tuning or empty-prediction argmax fallback is applied."
+  ]
+}
